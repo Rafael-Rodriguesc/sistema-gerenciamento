@@ -1,0 +1,113 @@
+/* cabeçalho da página */
+
+.page-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 20px;
+}
+
+.page-header p{
+    margin-top: 6px;
+}
+
+/* área de pesquisa */
+
+.search-area{
+    margin-bottom: 18px;
+}
+
+.search-area input{
+    max-width: 440px;
+}
+
+/* filtros */
+
+.filters{
+    display: flex;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.filters select{
+    max-width: 240px;
+}
+
+/* card da tabela */
+
+.card{
+    overflow-x: auto;
+    animation: fadeIn .4s ease;
+}
+
+/* tabela */
+
+table{
+    width: 100%;
+}
+
+/* botões da tabela */
+
+table .btn-secondary{
+    margin-right: 8px;
+}
+
+table .btn-danger{
+    margin-top: 5px;
+}
+
+/* animação de entrada */
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* responsividade */
+
+@media (max-width: 900px){
+
+    .page-header{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filters{
+        flex-direction: column;
+    }
+
+    .filters select{
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px){
+
+    table{
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .search-area input{
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px){
+
+    .page-header h1{
+        font-size: 25px;
+    }
+
+    .page-header button{
+        width: 100%;
+    }
+}

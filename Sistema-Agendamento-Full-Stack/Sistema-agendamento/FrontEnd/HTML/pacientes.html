@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pacientes | BioClin</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/pacientes.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h2>BioClin</h2>
+
+    </div>
+
+    <div class="user-info">
+
+        <span>Olá, Administrador</span>
+
+    </div>
+
+</header>
+
+<nav>
+
+    <ul>
+
+        <li><a href="dashboard.html">Dashboard</a></li>
+
+        <li><a class="active" href="pacientes.html">Pacientes</a></li>
+
+        <li><a href="medicos.html">Médicos</a></li>
+
+        <li><a href="servicos.html">Serviços</a></li>
+
+        <li><a href="agendamentos.html">Agendamentos</a></li>
+
+        <li><a href="perfil.html">Perfil</a></li>
+
+        <li><a href="login.html">Sair</a></li>
+
+    </ul>
+
+</nav>
+
+<main class="container">
+
+    <section class="page-header">
+
+        <div>
+
+            <h1>Pacientes</h1>
+
+            <p>Gerencie todos os pacientes cadastrados na clínica.</p>
+
+        </div>
+
+        <button class="btn-primary">
+
+            + Novo Paciente
+
+        </button>
+
+    </section>
+
+    <section class="search-area">
+
+        <input
+            type="text"
+            placeholder="Pesquisar paciente...">
+
+    </section>
+
+    <section class="card">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Nome</th>
+
+                    <th>CPF</th>
+
+                    <th>Telefone</th>
+
+                    <th>Email</th>
+
+                    <th>Ações</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>001</td>
+
+                    <td>Maria Oliveira</td>
+
+                    <td>123.456.789-00</td>
+
+                    <td>(11) 99999-9999</td>
+
+                    <td>maria@email.com</td>
+
+                    <td>
+
+                        <button class="btn-secondary">Editar</button>
+
+                        <button class="btn-danger">Excluir</button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>002</td>
+
+                    <td>João Santos</td>
+
+                    <td>987.654.321-00</td>
+
+                    <td>(11) 98888-8888</td>
+
+                    <td>joao@email.com</td>
+
+                    <td>
+
+                        <button class="btn-secondary">Editar</button>
+
+                        <button class="btn-danger">Excluir</button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>003</td>
+
+                    <td>Ana Costa</td>
+
+                    <td>111.222.333-44</td>
+
+                    <td>(11) 97777-7777</td>
+
+                    <td>ana@email.com</td>
+
+                    <td>
+
+                        <button class="btn-secondary">Editar</button>
+
+                        <button class="btn-danger">Excluir</button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<script src="../JavaScript/pacientes.js"></script>
+
+</body>
+
+</html>

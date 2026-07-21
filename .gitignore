@@ -1,0 +1,74 @@
+
+# Arquivos compilados Java
+
+*.class
+*.jar
+*.war
+*.ear
+
+# Pastas de compilação
+
+bin/
+build/
+out/
+target/
+
+# Eclipse
+
+.settings/
+.metadata/
+.project
+.classpath
+
+# Visual Studio Code
+
+.vscode/
+
+# IntelliJ IDEA
+
+.idea/
+*.iml
+
+# Arquivos do sistema operacional
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+
+*.log
+
+# Arquivos temporários
+
+*.tmp
+*.temp
+*.bak
+
+# Configurações locais (caso existam futuramente)
+
+.env
+.env.local
+
+# Arquivos de backup
+
+*.orig
+*.swp
+
+# Arquivos compilados Java
+*.class
+bin/
+out/
+target/
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

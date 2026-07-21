@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Agendamentos | BioClin</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/agendamentos.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h2>BioClin</h2>
+
+    </div>
+
+    <div class="user-info">
+
+        <span>Olá, Administrador</span>
+
+    </div>
+
+</header>
+
+<nav>
+
+    <ul>
+
+        <li><a href="dashboard.html">Dashboard</a></li>
+
+        <li><a href="pacientes.html">Pacientes</a></li>
+
+        <li><a href="medicos.html">Médicos</a></li>
+
+        <li><a href="servicos.html">Serviços</a></li>
+
+        <li><a class="active" href="agendamentos.html">Agendamentos</a></li>
+
+        <li><a href="perfil.html">Perfil</a></li>
+
+        <li><a href="login.html">Sair</a></li>
+
+    </ul>
+
+</nav>
+
+<main class="container">
+
+    <section class="page-header">
+
+        <div>
+
+            <h1>Agendamentos</h1>
+
+            <p>
+
+                Gerencie todas as consultas agendadas.
+
+            </p>
+
+        </div>
+
+        <button class="btn-primary">
+
+            + Novo Agendamento
+
+        </button>
+
+    </section>
+
+    <!-- Pesquisa -->
+
+    <section class="search-area">
+
+        <input
+            type="text"
+            id="pesquisa"
+            placeholder="Pesquisar paciente, médico ou serviço...">
+
+    </section>
+
+    <!-- Filtros -->
+
+    <section class="filters">
+
+        <select id="filtroStatus">
+
+            <option value="">Todos os Status</option>
+
+            <option value="Agendado">Agendado</option>
+
+            <option value="Concluído">Concluído</option>
+
+            <option value="Cancelado">Cancelado</option>
+
+        </select>
+
+    </section>
+
+    <!-- Tabela -->
+
+    <section class="card">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Paciente</th>
+
+                    <th>Médico</th>
+
+                    <th>Serviço</th>
+
+                    <th>Data</th>
+
+                    <th>Horário</th>
+
+                    <th>Status</th>
+
+                    <th>Ações</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>001</td>
+
+                    <td>Maria Oliveira</td>
+
+                    <td>Dr. Carlos Silva</td>
+
+                    <td>Consulta Clínica Geral</td>
+
+                    <td>21/07/2026</td>
+
+                    <td>08:30</td>
+
+                    <td class="status-agendado">
+
+                        Agendado
+
+                    </td>
+
+                    <td>
+
+                        <button class="btn-secondary">
+
+                            Editar
+
+                        </button>
+
+                        <button class="btn-danger">
+
+                            Cancelar
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>002</td>
+
+                    <td>João Santos</td>
+
+                    <td>Dra. Ana Costa</td>
+
+                    <td>Consulta Pediatria</td>
+
+                    <td>21/07/2026</td>
+
+                    <td>09:30</td>
+
+                    <td class="status-concluido">
+
+                        Concluído
+
+                    </td>
+
+                    <td>
+
+                        <button class="btn-secondary">
+
+                            Editar
+
+                        </button>
+
+                        <button class="btn-danger">
+
+                            Cancelar
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>003</td>
+
+                    <td>Fernanda Lima</td>
+
+                    <td>Dr. Paulo Mendes</td>
+
+                    <td>Ultrassonografia</td>
+
+                    <td>22/07/2026</td>
+
+                    <td>10:45</td>
+
+                    <td class="status-cancelado">
+
+                        Cancelado
+
+                    </td>
+
+                    <td>
+
+                        <button class="btn-secondary">
+
+                            Editar
+
+                        </button>
+
+                        <button class="btn-danger">
+
+                            Cancelar
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>004</td>
+
+                    <td>Lucas Souza</td>
+
+                    <td>Dra. Ana Costa</td>
+
+                    <td>Consulta Cardiologia</td>
+
+                    <td>22/07/2026</td>
+
+                    <td>14:00</td>
+
+                    <td class="status-agendado">
+
+                        Agendado
+
+                    </td>
+
+                    <td>
+
+                        <button class="btn-secondary">
+
+                            Editar
+
+                        </button>
+
+                        <button class="btn-danger">
+
+                            Cancelar
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>005</td>
+
+                    <td>Juliana Martins</td>
+
+                    <td>Dr. Carlos Silva</td>
+
+                    <td>Consulta Clínica Geral</td>
+
+                    <td>23/07/2026</td>
+
+                    <td>16:15</td>
+
+                    <td class="status-agendado">
+
+                        Agendado
+
+                    </td>
+
+                    <td>
+
+                        <button class="btn-secondary">
+
+                            Editar
+
+                        </button>
+
+                        <button class="btn-danger">
+
+                            Cancelar
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<script src="../JavaScript/agendamentos.js"></script>
+
+</body>
+
+</html>

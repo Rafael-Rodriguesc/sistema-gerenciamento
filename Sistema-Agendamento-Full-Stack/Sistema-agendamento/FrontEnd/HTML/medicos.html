@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Médicos | BioClin</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/medicos.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h2>BioClin</h2>
+
+    </div>
+
+    <div class="user-info">
+
+        <span>Olá, Administrador</span>
+
+    </div>
+
+</header>
+
+<nav>
+
+    <ul>
+
+        <li><a href="dashboard.html">Dashboard</a></li>
+
+        <li><a href="pacientes.html">Pacientes</a></li>
+
+        <li><a class="active" href="medicos.html">Médicos</a></li>
+
+        <li><a href="servicos.html">Serviços</a></li>
+
+        <li><a href="agendamentos.html">Agendamentos</a></li>
+
+        <li><a href="perfil.html">Perfil</a></li>
+
+        <li><a href="login.html">Sair</a></li>
+
+    </ul>
+
+</nav>
+
+<main class="container">
+
+    <section class="page-header">
+
+        <div>
+
+            <h1>Médicos</h1>
+
+            <p>Gerencie todos os médicos cadastrados na clínica.</p>
+
+        </div>
+
+        <button class="btn-primary">
+
+            + Novo Médico
+
+        </button>
+
+    </section>
+
+    <section class="search-area">
+
+        <input
+            type="text"
+            placeholder="Pesquisar médico...">
+
+    </section>
+
+    <section class="card">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Nome</th>
+
+                    <th>Especialidade</th>
+
+                    <th>CRM</th>
+
+                    <th>Telefone</th>
+
+                    <th>Ações</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>001</td>
+
+                    <td>Dr. Carlos Silva</td>
+
+                    <td>Cardiologia</td>
+
+                    <td>CRM-SP 123456</td>
+
+                    <td>(11) 99999-1111</td>
+
+                    <td>
+
+                        <button class="btn-secondary">Editar</button>
+
+                        <button class="btn-danger">Excluir</button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>002</td>
+
+                    <td>Dra. Ana Costa</td>
+
+                    <td>Pediatria</td>
+
+                    <td>CRM-SP 654321</td>
+
+                    <td>(11) 98888-2222</td>
+
+                    <td>
+
+                        <button class="btn-secondary">Editar</button>
+
+                        <button class="btn-danger">Excluir</button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>003</td>
+
+                    <td>Dr. Paulo Mendes</td>
+
+                    <td>Dermatologia</td>
+
+                    <td>CRM-SP 987654</td>
+
+                    <td>(11) 97777-3333</td>
+
+                    <td>
+
+                        <button class="btn-secondary">Editar</button>
+
+                        <button class="btn-danger">Excluir</button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<script src="../JavaScript/medicos.js"></script>
+
+</body>
+
+</html>
