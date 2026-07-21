@@ -30,9 +30,28 @@ public class Validacoes {
             return false;
         }
 
-        cpf = cpf.replace(".", "").replace("-", "");
+        cpf = cpf.replaceAll("\\D", "");
 
-        return cpf.matches("\\d{11}");
+        if (!cpf.matches("\\d{11}") || cpf.matches("(\\d)\\1{10}")) {
+            return false;
+        }
+
+        int primeiroDigito = calcularDigitoCpf(cpf.substring(0, 9), 10);
+        int segundoDigito = calcularDigitoCpf(cpf.substring(0, 9) + primeiroDigito, 11);
+
+        return cpf.charAt(9) - '0' == primeiroDigito
+                && cpf.charAt(10) - '0' == segundoDigito;
+    }
+
+    private static int calcularDigitoCpf(String base, int pesoInicial) {
+        int soma = 0;
+
+        for (int indice = 0, peso = pesoInicial; indice < base.length(); indice++, peso--) {
+            soma += (base.charAt(indice) - '0') * peso;
+        }
+
+        int resto = soma % 11;
+        return resto < 2 ? 0 : 11 - resto;
     }
 
 

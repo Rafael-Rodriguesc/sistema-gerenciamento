@@ -15,7 +15,7 @@
 
 </head>
 
-<body>
+<body data-cadastro="servico">
 
 <header>
 
@@ -71,7 +71,7 @@
 
         </div>
 
-        <button class="btn-primary">
+        <button type="button" class="btn-primary" id="novoServicoBtn">
 
             + Novo Serviço
 
@@ -99,11 +99,13 @@
 
                     <th>Serviço</th>
 
-                    <th>Especialidade</th>
+                    <th>Categoria</th>
 
                     <th>Duração</th>
 
                     <th>Valor</th>
+
+                    <th>Status</th>
 
                     <th>Ações</th>
 
@@ -111,7 +113,7 @@
 
             </thead>
 
-            <tbody>
+            <tbody id="servicosTableBody">
 
                 <tr>
 
@@ -124,6 +126,8 @@
                     <td>30 min</td>
 
                     <td>R$ 180,00</td>
+
+                    <td class="status-ativo">Ativo</td>
 
                     <td>
 
@@ -147,6 +151,8 @@
 
                     <td>R$ 250,00</td>
 
+                    <td class="status-ativo">Ativo</td>
+
                     <td>
 
                         <button class="btn-secondary">Editar</button>
@@ -168,6 +174,8 @@
                     <td>30 min</td>
 
                     <td>R$ 200,00</td>
+
+                    <td class="status-ativo">Ativo</td>
 
                     <td>
 
@@ -191,6 +199,8 @@
 
                     <td>R$ 320,00</td>
 
+                    <td class="status-ativo">Ativo</td>
+
                     <td>
 
                         <button class="btn-secondary">Editar</button>
@@ -209,6 +219,8 @@
 
 </main>
 
+<script src="../JavaScript/ui.js"></script>
+<script src="../JavaScript/cadastro-modal.js"></script>
 <script src="../JavaScript/servicos.js"></script>
 
 </body>

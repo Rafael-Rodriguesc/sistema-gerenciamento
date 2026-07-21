@@ -1,4 +1,7 @@
 package src.model;
+
+import java.time.LocalDate;
+
 public class Paciente {
 
     // Atributos
@@ -14,6 +17,20 @@ public class Paciente {
     private String email;
 
     private String endereco;
+
+    private LocalDate dataNascimento;
+
+    private String sexo;
+
+    private String cidade;
+
+    private String estado;
+
+    private String cep;
+
+    private String convenio;
+
+    private String observacoes;
 
     // Construtores
 
@@ -60,6 +77,34 @@ public class Paciente {
         return endereco;
     }
 
+    public LocalDate getDataNascimento() {
+        return dataNascimento;
+    }
+
+    public String getSexo() {
+        return sexo;
+    }
+
+    public String getCidade() {
+        return cidade;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public String getCep() {
+        return cep;
+    }
+
+    public String getConvenio() {
+        return convenio;
+    }
+
+    public String getObservacoes() {
+        return observacoes;
+    }
+
     // Setters
 
     public void setId(int id) {
@@ -86,6 +131,34 @@ public class Paciente {
         this.endereco = endereco;
     }
 
+    public void setDataNascimento(LocalDate dataNascimento) {
+        this.dataNascimento = dataNascimento;
+    }
+
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
+    }
+
+    public void setCidade(String cidade) {
+        this.cidade = cidade;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    public void setCep(String cep) {
+        this.cep = cep;
+    }
+
+    public void setConvenio(String convenio) {
+        this.convenio = convenio;
+    }
+
+    public void setObservacoes(String observacoes) {
+        this.observacoes = observacoes;
+    }
+
     // toString
 
     @Override
@@ -98,6 +171,8 @@ public class Paciente {
                 ", telefone='" + telefone + '\'' +
                 ", email='" + email + '\'' +
                 ", endereco='" + endereco + '\'' +
+                ", dataNascimento=" + dataNascimento +
+                ", sexo='" + sexo + '\'' +
                 '}';
 
     }

@@ -83,6 +83,7 @@ Esse arquivo cria:
 - Banco de dados
 - Tabelas
 - Relacionamentos
+- Colunas de cadastro adicionadas nas versoes mais recentes, sem apagar dados existentes
 
 ---
 
@@ -119,6 +120,28 @@ private static final String URL = "...";
 private static final String USER = "...";
 private static final String PASSWORD = "...";
 ```
+
+## 5. Iniciar a API de cadastros
+
+O front-end utiliza uma API Java local para cadastrar pacientes, medicos e servicos sem recarregar a pagina.
+
+1. Baixe o MySQL Connector/J e deixe o arquivo `.jar` em uma pasta conhecida.
+2. Configure o usuario e a senha do MySQL em `BackEnd/src/database/Conexao.java`.
+3. No PowerShell, dentro da pasta do projeto, execute:
+
+```powershell
+$arquivosJava = Get-ChildItem BackEnd -Recurse -Filter *.java | Select-Object -ExpandProperty FullName
+javac --add-modules jdk.httpserver -encoding UTF-8 -d out $arquivosJava
+java --add-modules jdk.httpserver -cp "out;C:\caminho\mysql-connector-j.jar" Main
+```
+
+A API inicia em `http://localhost:8080` com os endpoints abaixo:
+
+- `GET` e `POST /pacientes`
+- `GET` e `POST /medicos`
+- `GET` e `POST /servicos`
+
+As telas de Pacientes, Medicos e Servicos podem continuar sendo abertas normalmente pelo VS Code. Quando a API estiver ativa, elas carregam os registros do banco e salvam os novos cadastros automaticamente.
 
 ---
 

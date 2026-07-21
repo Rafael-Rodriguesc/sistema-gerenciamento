@@ -1,118 +1,43 @@
-
-// Médicos
-
-
 document.addEventListener("DOMContentLoaded", () => {
-
     configurarPesquisa();
-
-    configurarNovoMedico();
-
-    configurarEditar();
-
-    configurarExcluir();
-
+    configurarAcoes();
 });
 
-// Pesquisa
-
-
 function configurarPesquisa() {
+    const campoPesquisa = document.querySelector(".search-area input");
 
-    const pesquisa = document.querySelector(".search-area input");
+    if (!campoPesquisa) {
+        return;
+    }
 
-    const linhas = document.querySelectorAll("tbody tr");
+    campoPesquisa.addEventListener("input", () => {
+        const texto = campoPesquisa.value.toLowerCase();
 
-    if (!pesquisa) return;
-
-    pesquisa.addEventListener("keyup", () => {
-
-        const texto = pesquisa.value.toLowerCase();
-
-        linhas.forEach(linha => {
-
-            if (linha.textContent.toLowerCase().includes(texto)) {
-
-                linha.style.display = "";
-
-            } else {
-
-                linha.style.display = "none";
-
-            }
-
+        document.querySelectorAll("#medicosTableBody tr").forEach(linha => {
+            linha.style.display = linha.textContent.toLowerCase().includes(texto) ? "" : "none";
         });
-
     });
-
 }
 
-// Novo Médico
+function configurarAcoes() {
+    const tabela = document.getElementById("medicosTableBody");
 
-function configurarNovoMedico() {
+    tabela.addEventListener("click", evento => {
+        const botao = evento.target.closest("button");
+        if (!botao) {
+            return;
+        }
 
-    const botao = document.querySelector(".btn-primary");
+        const linha = botao.closest("tr");
+        const medico = linha.children[1].textContent;
 
-    if (!botao) return;
+        if (botao.classList.contains("btn-secondary")) {
+            window.mostrarToast("A edição de " + medico + " será disponibilizada em breve.", "info");
+        }
 
-    botao.addEventListener("click", () => {
-
-        alert("Em breve será aberta a tela de cadastro de médicos.");
-
+        if (botao.classList.contains("btn-danger") && window.confirm("Deseja excluir " + medico + "?")) {
+            linha.remove();
+            window.mostrarToast("Médico removido da lista.", "sucesso");
+        }
     });
-
-}
-
-// Editar Médico
-
-function configurarEditar() {
-
-    const botoes = document.querySelectorAll(".btn-secondary");
-
-    botoes.forEach(botao => {
-
-        botao.addEventListener("click", () => {
-
-            const medico = botao.closest("tr").children[1].textContent;
-
-            alert("Editar médico: " + medico);
-
-        });
-
-    });
-
-}
-
-// Excluir Médico
-
-function configurarExcluir() {
-
-    const botoes = document.querySelectorAll(".btn-danger");
-
-    botoes.forEach(botao => {
-
-        botao.addEventListener("click", () => {
-
-            const linha = botao.closest("tr");
-
-            const medico = linha.children[1].textContent;
-
-            const resposta = confirm(
-
-                "Deseja excluir " + medico + "?"
-
-            );
-
-            if (resposta) {
-
-                linha.remove();
-
-                alert("Médico removido com sucesso!");
-
-            }
-
-        });
-
-    });
-
 }

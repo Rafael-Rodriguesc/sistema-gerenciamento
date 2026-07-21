@@ -1,103 +1,50 @@
-
-
-// Perfil
-
-
 document.addEventListener("DOMContentLoaded", () => {
-
     configurarFormulario();
-
     configurarCancelar();
-
 });
 
-// Formulário
-
 function configurarFormulario() {
-
     const formulario = document.getElementById("perfilForm");
 
-    if (!formulario) return;
-
-    formulario.addEventListener("submit", function (event) {
-
+    formulario.addEventListener("submit", event => {
         event.preventDefault();
 
         const nome = document.getElementById("nome").value.trim();
-
         const email = document.getElementById("email").value.trim();
-
         const telefone = document.getElementById("telefone").value.trim();
-
         const senha = document.getElementById("senha").value;
-
         const confirmarSenha = document.getElementById("confirmarSenha").value;
 
-        if (nome === "" || email === "" || telefone === "") {
-
-            alert("Preencha todos os campos obrigatórios.");
-
+        if (!nome || !email || !telefone) {
+            window.mostrarToast("Preencha todos os campos obrigatórios.", "erro");
             return;
-
         }
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(email)) {
-
-            alert("Digite um e-mail válido.");
-
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            window.mostrarToast("Digite um email válido.", "erro");
             return;
-
         }
 
-        if (senha !== "" || confirmarSenha !== "") {
-
-            if (senha.length < 6) {
-
-                alert("A senha deve possuir pelo menos 6 caracteres.");
-
-                return;
-
-            }
-
-            if (senha !== confirmarSenha) {
-
-                alert("As senhas não coincidem.");
-
-                return;
-
-            }
-
+        if ((senha || confirmarSenha) && senha.length < 6) {
+            window.mostrarToast("A senha deve possuir pelo menos 6 caracteres.", "erro");
+            return;
         }
 
-        alert("Perfil atualizado com sucesso!");
+        if ((senha || confirmarSenha) && senha !== confirmarSenha) {
+            window.mostrarToast("As senhas não coincidem.", "erro");
+            return;
+        }
 
+        window.mostrarToast("Perfil atualizado com sucesso.", "sucesso");
     });
-
 }
 
-// Botão Cancelar
-
 function configurarCancelar() {
-
     const botaoCancelar = document.querySelector(".btn-secondary");
 
-    if (!botaoCancelar) return;
-
-    botaoCancelar.addEventListener("click", function (event) {
-        const resposta = confirm(
-
-            "Deseja realmente cancelar as alterações?"
-
-        );
-
-        if (!resposta) {
-
+    botaoCancelar.addEventListener("click", event => {
+        if (!window.confirm("Deseja realmente cancelar as alterações?")) {
             event.preventDefault();
-
         }
-
     });
-
 }

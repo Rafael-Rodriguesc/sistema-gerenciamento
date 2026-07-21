@@ -1,116 +1,43 @@
-
-// Serviços
-
-
 document.addEventListener("DOMContentLoaded", () => {
-
     configurarPesquisa();
-
-    configurarNovoServico();
-
-    configurarEditar();
-
-    configurarExcluir();
-
+    configurarAcoes();
 });
 
-// Pesquisa
+function configurarPesquisa() {
+    const campoPesquisa = document.querySelector(".search-area input");
 
-function configurarPesquisa(){
+    if (!campoPesquisa) {
+        return;
+    }
 
-    const pesquisa = document.querySelector(".search-area input");
+    campoPesquisa.addEventListener("input", () => {
+        const texto = campoPesquisa.value.toLowerCase();
 
-    const linhas = document.querySelectorAll("tbody tr");
-
-    if(!pesquisa) return;
-
-    pesquisa.addEventListener("keyup", () => {
-
-        const texto = pesquisa.value.toLowerCase();
-
-        linhas.forEach(linha => {
-
-            if(linha.textContent.toLowerCase().includes(texto)){
-
-                linha.style.display = "";
-
-            }else{
-
-                linha.style.display = "none";
-
-            }
-
+        document.querySelectorAll("#servicosTableBody tr").forEach(linha => {
+            linha.style.display = linha.textContent.toLowerCase().includes(texto) ? "" : "none";
         });
-
     });
-
 }
 
-// Novo Serviço
+function configurarAcoes() {
+    const tabela = document.getElementById("servicosTableBody");
 
-function configurarNovoServico(){
+    tabela.addEventListener("click", evento => {
+        const botao = evento.target.closest("button");
+        if (!botao) {
+            return;
+        }
 
-    const botao = document.querySelector(".btn-primary");
+        const linha = botao.closest("tr");
+        const servico = linha.children[1].textContent;
 
-    if(!botao) return;
+        if (botao.classList.contains("btn-secondary")) {
+            window.mostrarToast("A edição de " + servico + " será disponibilizada em breve.", "info");
+        }
 
-    botao.addEventListener("click", () => {
-
-        alert("Em breve será aberta a tela de cadastro de serviços.");
-
+        if (botao.classList.contains("btn-danger") && window.confirm("Deseja excluir o serviço \"" + servico + "\"?")) {
+            linha.remove();
+            window.mostrarToast("Serviço removido da lista.", "sucesso");
+        }
     });
-
-}
-
-// Editar Serviço
-
-function configurarEditar(){
-
-    const botoes = document.querySelectorAll(".btn-secondary");
-
-    botoes.forEach(botao => {
-
-        botao.addEventListener("click", () => {
-
-            const servico = botao.closest("tr").children[1].textContent;
-
-            alert("Editar serviço: " + servico);
-
-        });
-
-    });
-
-}
-// Excluir Serviço
-
-function configurarExcluir(){
-
-    const botoes = document.querySelectorAll(".btn-danger");
-
-    botoes.forEach(botao => {
-
-        botao.addEventListener("click", () => {
-
-            const linha = botao.closest("tr");
-
-            const servico = linha.children[1].textContent;
-
-            const resposta = confirm(
-
-                "Deseja excluir o serviço \"" + servico + "\"?"
-
-            );
-
-            if(resposta){
-
-                linha.remove();
-
-                alert("Serviço removido com sucesso!");
-
-            }
-
-        });
-
-    });
-
 }

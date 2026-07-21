@@ -14,7 +14,7 @@
 
 </head>
 
-<body>
+<body data-cadastro="medico">
 
 <header>
 
@@ -66,7 +66,7 @@
 
         </div>
 
-        <button class="btn-primary">
+        <button type="button" class="btn-primary" id="novoMedicoBtn">
 
             + Novo Médico
 
@@ -106,7 +106,7 @@
 
             </thead>
 
-            <tbody>
+            <tbody id="medicosTableBody">
 
                 <tr>
 
@@ -182,6 +182,8 @@
 
 </main>
 
+<script src="../JavaScript/ui.js"></script>
+<script src="../JavaScript/cadastro-modal.js"></script>
 <script src="../JavaScript/medicos.js"></script>
 
 </body>

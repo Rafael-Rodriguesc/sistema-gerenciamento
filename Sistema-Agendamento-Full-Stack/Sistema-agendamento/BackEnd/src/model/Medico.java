@@ -16,6 +16,12 @@ public class Medico {
 
     private String email;
 
+    private String horarioAtendimento;
+
+    private double valorConsulta;
+
+    private String observacoes;
+
     // Construtores
 
     public Medico() {
@@ -61,6 +67,18 @@ public class Medico {
         return email;
     }
 
+    public String getHorarioAtendimento() {
+        return horarioAtendimento;
+    }
+
+    public double getValorConsulta() {
+        return valorConsulta;
+    }
+
+    public String getObservacoes() {
+        return observacoes;
+    }
+
     // Setters
 
     public void setId(int id) {
@@ -87,6 +105,18 @@ public class Medico {
         this.email = email;
     }
 
+    public void setHorarioAtendimento(String horarioAtendimento) {
+        this.horarioAtendimento = horarioAtendimento;
+    }
+
+    public void setValorConsulta(double valorConsulta) {
+        this.valorConsulta = valorConsulta;
+    }
+
+    public void setObservacoes(String observacoes) {
+        this.observacoes = observacoes;
+    }
+
     // toString
 
     @Override
@@ -99,6 +129,8 @@ public class Medico {
                 ", crm='" + crm + '\'' +
                 ", telefone='" + telefone + '\'' +
                 ", email='" + email + '\'' +
+                ", horarioAtendimento='" + horarioAtendimento + '\'' +
+                ", valorConsulta=" + valorConsulta +
                 '}';
 
     }

@@ -8,9 +8,15 @@ public class Servico {
 
     private String especialidade;
 
+    private String descricao;
+
+    private String categoria;
+
     private int duracao;
 
     private double valor;
+
+    private String status;
 
     // Construtores
 
@@ -40,7 +46,15 @@ public class Servico {
     }
 
     public String getEspecialidade() {
-        return especialidade;
+        return categoria != null ? categoria : especialidade;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public String getCategoria() {
+        return categoria != null ? categoria : especialidade;
     }
 
     public int getDuracao() {
@@ -49,6 +63,10 @@ public class Servico {
 
     public double getValor() {
         return valor;
+    }
+
+    public String getStatus() {
+        return status;
     }
 
     // Setters
@@ -63,6 +81,16 @@ public class Servico {
 
     public void setEspecialidade(String especialidade) {
         this.especialidade = especialidade;
+        this.categoria = especialidade;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+        this.especialidade = categoria;
     }
 
     public void setDuracao(int duracao) {
@@ -73,6 +101,10 @@ public class Servico {
         this.valor = valor;
     }
 
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     // toString
 
     @Override
@@ -81,9 +113,10 @@ public class Servico {
         return "Servico{" +
                 "id=" + id +
                 ", nome='" + nome + '\'' +
-                ", especialidade='" + especialidade + '\'' +
+                ", categoria='" + getCategoria() + '\'' +
                 ", duracao=" + duracao +
                 ", valor=" + valor +
+                ", status='" + status + '\'' +
                 '}';
 
     }

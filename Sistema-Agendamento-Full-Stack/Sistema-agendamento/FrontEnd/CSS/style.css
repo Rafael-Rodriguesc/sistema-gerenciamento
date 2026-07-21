@@ -443,3 +443,322 @@ footer{
         font-size: 27px;
     }
 }
+
+/* feedback e modais de cadastro */
+
+body.modal-em-uso{
+    overflow: hidden;
+}
+
+button:disabled{
+    cursor: wait;
+    opacity: .72;
+    transform: none;
+}
+
+.toast-container{
+    position: fixed;
+    z-index: 1200;
+    top: 22px;
+    right: 22px;
+    width: min(390px, calc(100vw - 32px));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast{
+    display: grid;
+    grid-template-columns: 26px 1fr 24px;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    animation: toastEntrar .28s ease both;
+}
+
+.toast-icon{
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--success-light);
+    color: var(--success);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.toast-erro .toast-icon{
+    background: var(--danger-light);
+    color: var(--danger);
+}
+
+.toast-close{
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 20px;
+    line-height: 1;
+}
+
+.toast-close:hover{
+    background: var(--primary-light);
+    transform: none;
+}
+
+.toast-saindo{
+    animation: toastSair .22s ease both;
+}
+
+.modal-overlay{
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(13, 63, 56, .52);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .22s ease, visibility .22s ease;
+}
+
+.modal-overlay.modal-aberto{
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-cadastro{
+    width: min(760px, 100%);
+    max-height: min(88vh, 780px);
+    overflow-y: auto;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 24px 64px rgba(13, 63, 56, .28);
+    transform: translateY(18px) scale(.98);
+    transition: transform .25s ease;
+}
+
+.modal-aberto .modal-cadastro{
+    transform: translateY(0) scale(1);
+    animation: modalEntrar .28s ease both;
+}
+
+.modal-header{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.modal-header h2{
+    margin-bottom: 6px;
+    font-size: 27px;
+}
+
+.modal-header p{
+    max-width: 560px;
+    font-size: 14px;
+}
+
+.modal-close{
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--text-light);
+    font-size: 27px;
+    line-height: 1;
+}
+
+.modal-close:hover{
+    background: var(--danger-light);
+    color: var(--danger);
+    transform: rotate(90deg);
+}
+
+.modal-form-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 18px;
+}
+
+.modal-field label{
+    margin-bottom: 7px;
+}
+
+.modal-field-span{
+    grid-column: 1 / -1;
+}
+
+.required-mark{
+    color: var(--danger);
+}
+
+.input-prefix{
+    position: relative;
+}
+
+.input-prefix span{
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.input-prefix input{
+    padding-left: 47px;
+}
+
+.field-error{
+    display: block;
+    min-height: 17px;
+    padding-top: 5px;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input.campo-invalido,
+select.campo-invalido,
+textarea.campo-invalido{
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px var(--danger-light);
+}
+
+.modal-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 7px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.modal-actions button{
+    min-width: 122px;
+}
+
+.status-ativo,
+.status-inativo{
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.status-ativo{
+    color: #1F7A54;
+}
+
+.status-inativo{
+    color: #A63A33;
+}
+
+.status-ativo::before,
+.status-inativo::before{
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+}
+
+.status-ativo::before{
+    background: var(--success);
+}
+
+.status-inativo::before{
+    background: var(--danger);
+}
+
+@keyframes modalEntrar{
+    from{
+        opacity: .5;
+    }
+    to{
+        opacity: 1;
+    }
+}
+
+@keyframes toastEntrar{
+    from{
+        opacity: 0;
+        transform: translateX(22px);
+    }
+    to{
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSair{
+    to{
+        opacity: 0;
+        transform: translateX(22px);
+    }
+}
+
+@media (max-width: 640px){
+    .modal-overlay{
+        place-items: end center;
+        padding: 12px;
+    }
+
+    .modal-cadastro{
+        max-height: 92vh;
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .modal-header{
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .modal-header h2{
+        font-size: 24px;
+    }
+
+    .modal-form-grid{
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .modal-field-span{
+        grid-column: auto;
+    }
+
+    .modal-actions{
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button{
+        width: 100%;
+    }
+
+    .toast-container{
+        top: 14px;
+        right: 16px;
+    }
+}

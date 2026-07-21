@@ -1,118 +1,43 @@
-
-// Pacientes
-
 document.addEventListener("DOMContentLoaded", () => {
-
     configurarPesquisa();
-
-    configurarNovoPaciente();
-
-    configurarEditar();
-
-    configurarExcluir();
-
+    configurarAcoes();
 });
 
-// Pesquisa de pacientes
-
 function configurarPesquisa() {
-
     const campoPesquisa = document.querySelector(".search-area input");
 
-    const linhas = document.querySelectorAll("tbody tr");
+    if (!campoPesquisa) {
+        return;
+    }
 
-    if (!campoPesquisa) return;
-
-    campoPesquisa.addEventListener("keyup", () => {
-
+    campoPesquisa.addEventListener("input", () => {
         const texto = campoPesquisa.value.toLowerCase();
 
-        linhas.forEach(linha => {
-
-            const conteudo = linha.textContent.toLowerCase();
-
-            if (conteudo.includes(texto)) {
-
-                linha.style.display = "";
-
-            } else {
-
-                linha.style.display = "none";
-
-            }
-
+        document.querySelectorAll("#pacientesTableBody tr").forEach(linha => {
+            linha.style.display = linha.textContent.toLowerCase().includes(texto) ? "" : "none";
         });
-
     });
-
 }
 
-// Novo Paciente
+function configurarAcoes() {
+    const tabela = document.getElementById("pacientesTableBody");
 
-function configurarNovoPaciente() {
+    tabela.addEventListener("click", evento => {
+        const botao = evento.target.closest("button");
+        if (!botao) {
+            return;
+        }
 
-    const botao = document.querySelector(".btn-primary");
+        const linha = botao.closest("tr");
+        const paciente = linha.children[1].textContent;
 
-    if (!botao) return;
+        if (botao.classList.contains("btn-secondary")) {
+            window.mostrarToast("A edição de " + paciente + " será disponibilizada em breve.", "info");
+        }
 
-    botao.addEventListener("click", () => {
-
-        alert("Em breve será aberta a tela de cadastro de paciente.");
-
+        if (botao.classList.contains("btn-danger") && window.confirm("Deseja excluir o paciente " + paciente + "?")) {
+            linha.remove();
+            window.mostrarToast("Paciente removido da lista.", "sucesso");
+        }
     });
-
-}
-
-// Editar Paciente
-
-function configurarEditar() {
-
-    const botoes = document.querySelectorAll(".btn-secondary");
-
-    botoes.forEach(botao => {
-
-        botao.addEventListener("click", () => {
-
-            const paciente = botao.closest("tr").children[1].textContent;
-
-            alert("Editar paciente: " + paciente);
-
-        });
-
-    });
-
-}
-
-// Excluir Paciente
-
-function configurarExcluir() {
-
-    const botoes = document.querySelectorAll(".btn-danger");
-
-    botoes.forEach(botao => {
-
-        botao.addEventListener("click", () => {
-
-            const linha = botao.closest("tr");
-
-            const paciente = linha.children[1].textContent;
-
-            const resposta = confirm(
-
-                "Deseja excluir o paciente " + paciente + "?"
-
-            );
-
-            if (resposta) {
-
-                linha.remove();
-
-                alert("Paciente removido com sucesso!");
-
-            }
-
-        });
-
-    });
-
 }

@@ -1,158 +1,63 @@
-
-// Agendamentos
-
 document.addEventListener("DOMContentLoaded", () => {
-
     configurarPesquisa();
-
     configurarFiltroStatus();
-
     configurarNovoAgendamento();
-
-    configurarEditar();
-
-    configurarCancelar();
-
+    configurarAcoes();
 });
 
-// Pesquisa
-
 function configurarPesquisa() {
-
     const campoPesquisa = document.getElementById("pesquisa");
 
-    const linhas = document.querySelectorAll("tbody tr");
-
-    if (!campoPesquisa) return;
-
-    campoPesquisa.addEventListener("keyup", () => {
-
+    campoPesquisa.addEventListener("input", () => {
         const texto = campoPesquisa.value.toLowerCase();
 
-        linhas.forEach(linha => {
-
-            const conteudo = linha.textContent.toLowerCase();
-
-            if (conteudo.includes(texto)) {
-
-                linha.style.display = "";
-
-            } else {
-
-                linha.style.display = "none";
-
-            }
-
+        document.querySelectorAll("tbody tr").forEach(linha => {
+            linha.style.display = linha.textContent.toLowerCase().includes(texto) ? "" : "none";
         });
-
     });
-
 }
-
-// Filtro por Status
 
 function configurarFiltroStatus() {
-
     const filtro = document.getElementById("filtroStatus");
 
-    const linhas = document.querySelectorAll("tbody tr");
-
-    if (!filtro) return;
-
     filtro.addEventListener("change", () => {
-
         const statusSelecionado = filtro.value.toLowerCase();
 
-        linhas.forEach(linha => {
-
+        document.querySelectorAll("tbody tr").forEach(linha => {
             const status = linha.children[6].textContent.trim().toLowerCase();
-
-            if (statusSelecionado === "" || status === statusSelecionado) {
-
-                linha.style.display = "";
-
-            } else {
-
-                linha.style.display = "none";
-
-            }
-
+            linha.style.display = !statusSelecionado || status === statusSelecionado ? "" : "none";
         });
-
     });
-
 }
-
-// Novo Agendamento
 
 function configurarNovoAgendamento() {
-
-    const botao = document.querySelector(".btn-primary");
-
-    if (!botao) return;
+    const botao = document.querySelector(".page-header .btn-primary");
 
     botao.addEventListener("click", () => {
-
-        alert("Em breve será aberta a tela de cadastro de agendamentos.");
-
+        window.mostrarToast("O cadastro de agendamentos será disponibilizado em breve.", "info");
     });
-
 }
 
-// Editar Agendamento
+function configurarAcoes() {
+    const tabela = document.querySelector("tbody");
 
-function configurarEditar() {
+    tabela.addEventListener("click", evento => {
+        const botao = evento.target.closest("button");
+        if (!botao) {
+            return;
+        }
 
-    const botoes = document.querySelectorAll(".btn-secondary");
+        const linha = botao.closest("tr");
+        const paciente = linha.children[1].textContent;
 
-    botoes.forEach(botao => {
+        if (botao.classList.contains("btn-secondary")) {
+            window.mostrarToast("A edição do agendamento de " + paciente + " será disponibilizada em breve.", "info");
+        }
 
-        botao.addEventListener("click", () => {
-
-            const linha = botao.closest("tr");
-
-            const paciente = linha.children[1].textContent;
-
-            alert("Editar agendamento de " + paciente);
-
-        });
-
+        if (botao.classList.contains("btn-danger") && window.confirm("Deseja cancelar o agendamento de " + paciente + "?")) {
+            linha.children[6].textContent = "Cancelado";
+            linha.children[6].className = "status-cancelado";
+            window.mostrarToast("Agendamento cancelado com sucesso.", "sucesso");
+        }
     });
-
-}
-
-// Cancelar Agendamento
-
-function configurarCancelar() {
-
-    const botoes = document.querySelectorAll(".btn-danger");
-
-    botoes.forEach(botao => {
-
-        botao.addEventListener("click", () => {
-
-            const linha = botao.closest("tr");
-
-            const paciente = linha.children[1].textContent;
-
-            const resposta = confirm(
-
-                "Deseja cancelar o agendamento de " + paciente + "?"
-
-            );
-
-            if (resposta) {
-
-                linha.children[6].textContent = "Cancelado";
-
-                linha.children[6].className = "status-cancelado";
-
-                alert("Agendamento cancelado com sucesso!");
-
-            }
-
-        });
-
-    });
-
 }
