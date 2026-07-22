@@ -1,133 +1,151 @@
-# ✦ AgendaFlow
+# AgendaFlow
 
-O **AgendaFlow** é uma aplicação estática de gerenciamento de agenda para profissionais autônomos e pequenos negócios. Ele organiza clientes, profissionais, serviços e compromissos diretamente no navegador, sem cadastro, API, servidor ou banco de dados externo.
+O **AgendaFlow** é um organizador pessoal de rotina e produtividade. Ele reúne tarefas, hábitos, compromissos, notas e sessões de foco em uma única aplicação leve que funciona diretamente no navegador.
 
-> Seus dados permanecem no dispositivo em que você está usando o AgendaFlow.
+> Os seus dados são pessoais e ficam no IndexedDB do navegador. O AgendaFlow não usa API, servidor, conta ou banco de dados externo.
 
-## O que você encontra aqui
+## ✨ Funcionalidades
 
-- Cadastro, edição, busca e exclusão de clientes, profissionais e serviços.
-- Agendamentos com status **Agendado**, **Confirmado**, **Concluído** e **Cancelado**.
-- Bloqueio de datas passadas e de conflito de horário para o mesmo profissional.
-- Dashboard com o resumo do dia e próximos compromissos.
-- Modais responsivos, confirmação antes de exclusões e mensagens claras de sucesso ou erro.
-- Persistência real no navegador com **IndexedDB**.
-- Exportação de todos os dados em JSON, importação validada de backup e exportação dos agendamentos em CSV.
-- PWA com cache dos arquivos principais para uso offline após a primeira visita.
-- Modo claro/escuro e navegação adaptada para celular, tablet e desktop.
+- **Meu Dia**: saudação, data atual, resumo de tarefas, prioridades, próximos compromissos, rotinas, notas fixadas e sessões de foco concluídas.
+- **Minhas Tarefas**: criação, edição, exclusão, conclusão, busca e filtros por status, categoria, prioridade e data. Tarefas atrasadas e prioritárias recebem destaque.
+- **Minhas Rotinas**: hábitos diários, semanais ou personalizados, com pausa, reativação, histórico, progresso do dia e sequência de dias concluídos.
+- **Meus Compromissos**: agenda pessoal com criação, edição, conclusão, cancelamento, filtros e bloqueio de horários sobrepostos.
+- **Minhas Notas**: notas com categorias, cores, busca, edição, exclusão e fixação no painel inicial.
+- **Foco**: temporizador Pomodoro configurável, associação opcional a uma tarefa e histórico de sessões concluídas no dia.
+- **Seus dados**: backup completo em JSON, importação validada e exportação CSV de tarefas e compromissos.
+- **Experiência**: modo claro/escuro, interface responsiva, modais acessíveis, confirmação antes de exclusões, toasts e PWA para uso offline após a primeira visita.
 
-## Tecnologias
+## 🛠️ Tecnologias
 
 - HTML5
-- CSS3 responsivo, sem dependências externas
+- CSS3 responsivo, sem bibliotecas externas
 - JavaScript puro (ES6+)
-- IndexedDB para persistência local
-- Service Worker e Web App Manifest para PWA
+- IndexedDB
+- Web App Manifest e Service Worker
+- GitHub Actions para validação de sintaxe
 - Vercel para hospedagem estática
 
-Não há Java, MySQL, Docker, API REST, variáveis de ambiente nem credenciais neste projeto.
+Não há Java, MySQL, Docker, API REST, `fetch` para backend, variáveis de ambiente nem credenciais neste projeto.
 
-## Como os dados funcionam
+## Como os dados são armazenados
 
-O AgendaFlow usa o **IndexedDB**, um banco de dados do próprio navegador. Isso significa que os registros continuam disponíveis depois de fechar ou atualizar a página, desde que você use o mesmo navegador e não limpe os dados do site.
+O AgendaFlow usa o **IndexedDB**, um banco de dados embutido no navegador. As coleções locais são:
 
-Como os dados são locais, eles não são compartilhados automaticamente entre computadores, navegadores ou perfis do sistema. Use o backup JSON regularmente.
+- `tarefas`
+- `habitos`
+- `historicoHabitos`
+- `compromissos`
+- `notas`
+- `sessoesFoco`
 
-## Executar localmente
+Os registros continuam disponíveis depois de atualizar ou fechar a página, desde que ela seja aberta no mesmo navegador e no mesmo dispositivo. Eles não são sincronizados automaticamente entre dispositivos, perfis ou navegadores. Exporte um backup JSON antes de limpar os dados do navegador ou trocar de dispositivo.
 
-### Opção 1 — Live Server no VS Code
+## Arquitetura
 
-1. Abra a pasta do projeto no VS Code.
-2. Abra a pasta `Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd`.
-3. Clique com o botão direito em `index.html` e escolha **Open with Live Server**.
+A aplicação é uma SPA estática com rotas por hash (`#meu-dia`, `#tarefas`, etc.). Essa escolha mantém uma única estrutura HTML e evita páginas e scripts duplicados, sem exigir configuração especial de rotas no Vercel.
 
-O AgendaFlow abre normalmente em uma URL como `http://localhost:5500`.
-
-### Opção 2 — Qualquer servidor estático
-
-Publique a pasta `FrontEnd` em qualquer servidor de arquivos estáticos. Não é necessário configurar backend, banco ou variáveis de ambiente.
-
-## Backup e exportação
-
-### Exportar todos os dados
-
-Clique em **Exportar backup** no topo do aplicativo. Um arquivo JSON será baixado com clientes, profissionais, serviços e agendamentos.
-
-### Importar um backup
-
-1. No menu lateral, clique em **Importar backup**.
-2. Escolha um arquivo JSON exportado pelo AgendaFlow.
-3. Leia a confirmação: a importação substitui os dados locais atuais.
-
-O arquivo é validado antes da importação, incluindo as relações entre agendamentos, clientes, profissionais e serviços.
-
-### Exportar agendamentos em CSV
-
-Na tela **Agendamentos**, clique em **Exportar CSV**. O arquivo pode ser aberto no Excel, LibreOffice Calc ou Google Sheets.
-
-## Dados de demonstração
-
-O AgendaFlow começa vazio. Se quiser explorar a interface, use **Adicionar demonstração** no menu lateral. Os registros criados são identificados como demonstração e só são adicionados após confirmação.
-
-## Publicar no Vercel
-
-O projeto é totalmente estático e está pronto para o Vercel.
-
-1. Importe o repositório no painel do Vercel.
-2. Selecione o diretório raiz:
-
-   ```text
-   Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd
-   ```
-
-3. Escolha o preset **Other**.
-4. Não defina comando de build, diretório de saída nem variável de ambiente.
-5. Faça o deploy.
-
-Não é necessário criar `vercel.json`: o Vercel serve diretamente `index.html`, `404.html`, CSS, JavaScript e os arquivos PWA da pasta `FrontEnd`.
+```text
+Navegador
+├── Interface HTML + CSS + JavaScript
+├── IndexedDB (dados pessoais locais)
+└── Service Worker (arquivos essenciais offline)
+```
 
 ## Estrutura de pastas
 
 ```text
-Sistema-Agendamento-Full-Stack/
-└── Sistema-agendamento/
-    └── FrontEnd/
-        ├── index.html             # Aplicação principal
-        ├── 404.html               # Página estática para rotas inexistentes
-        ├── manifest.webmanifest   # Metadados da PWA
-        ├── sw.js                  # Cache offline
-        ├── favicon.svg
-        ├── robots.txt
-        ├── scripts/
-        │   ├── db.js              # Camada reutilizável do IndexedDB
-        │   ├── app.js             # Interface, validações e fluxos
-        │   └── pwa.js             # Registro do service worker
-        └── styles/
-            └── app.css            # Identidade visual responsiva
+.
+├── .github/workflows/ci.yml                         # validação automática
+├── README.md
+├── index.html                                       # aplicação e navegação
+├── 404.html                                         # página para rota inexistente
+├── favicon.svg
+├── manifest.webmanifest                             # metadados PWA
+├── service-worker.js                                # cache offline
+├── robots.txt
+└── assets/
+    ├── css/
+    │   ├── base.css                                 # tokens, tipografia e acessibilidade
+    │   ├── layout.css                               # barra, menu e layout responsivo
+    │   ├── components.css                           # botões, modais, formulários e toasts
+    │   └── pages.css                                # telas dos módulos pessoais
+    └── js/
+        ├── core/
+        │   ├── db.js                                # acesso reutilizável ao IndexedDB
+        │   ├── storage.js                            # backup e importação
+        │   ├── ui.js                                # modal, toast e erros de formulário
+        │   └── utils.js
+        ├── modules/
+        │   ├── dashboard.js
+        │   ├── tarefas.js
+        │   ├── rotinas.js
+        │   ├── compromissos.js
+        │   ├── notas.js
+        │   └── foco.js
+        └── app.js                                   # rotas e fluxos da aplicação
 ```
 
-## Checklist de qualidade
+## 🚀 Executar localmente
 
-- [x] Não depende de localhost, API ou banco externo.
-- [x] Não envia dados a serviços externos.
-- [x] Valida campos obrigatórios, e-mail, telefone, data e conflitos de horário.
-- [x] Mantém dados no IndexedDB após atualizar a página.
-- [x] Permite backup JSON e exportação CSV.
-- [x] Possui interface responsiva, modo escuro e foco visível para navegação por teclado.
-- [x] Pode ser hospedado somente no Vercel.
+Não é preciso instalar dependências, banco de dados ou configurar credenciais.
 
-## Limitações importantes
+### Com Live Server no VS Code
 
-- Limpar os dados do navegador pode apagar os registros locais.
-- O modo offline funciona depois que a aplicação é aberta ao menos uma vez com internet.
-- Não há autenticação, colaboração em equipe ou sincronização entre dispositivos nesta versão.
+1. Abra este repositório no VS Code.
+2. Clique em `index.html` com o botão direito e selecione **Open with Live Server**.
+4. Se necessário, configure a extensão para usar a porta `5500`.
+5. Abra a URL exibida, normalmente `http://localhost:5500`.
 
-## Screenshots
+Também é possível servir a pasta `FrontEnd` com qualquer servidor HTTP estático. Evite abrir o arquivo diretamente com `file://`: o Service Worker requer uma origem HTTP(S), embora a interface possa carregar.
 
-As capturas de tela podem ser adicionadas a este README quando o projeto estiver publicado. Prefira imagens da própria interface e não inclua dados pessoais reais.
+## Backup e arquivos CSV
+
+### Backup JSON
+
+- Clique em **Exportar backup** no topo para baixar todos os dados em um único arquivo JSON.
+- No menu lateral, use **Importar backup** para restaurar um arquivo exportado pelo AgendaFlow.
+- A importação é validada e substitui os dados atuais somente após confirmação.
+
+### Exportação CSV
+
+- Em **Minhas Tarefas**, use **Exportar CSV** para baixar a lista filtrável de tarefas completa.
+- Em **Meus Compromissos**, use **Exportar CSV** para baixar a agenda.
+- Os arquivos podem ser abertos no Excel, LibreOffice Calc ou Google Sheets.
+
+## PWA e funcionamento offline
+
+O `service-worker.js` guarda no cache os HTML, CSS e JavaScript essenciais após a primeira abertura bem-sucedida. Assim, a aplicação pode abrir offline posteriormente e os registros persistem no IndexedDB local.
+
+O modo offline não é uma sincronização em nuvem: novos dados só existem naquele navegador até que você exporte um backup.
+
+## Publicar no Vercel
+
+O projeto está preparado para hospedagem estática e não exige `vercel.json`.
+
+1. Importe o repositório no painel do Vercel.
+2. Em **Root Directory**, mantenha o diretório raiz do repositório (deixe o campo no padrão). Os arquivos estáticos estão na raiz.
+
+   ```text
+   .
+   ```
+
+3. Escolha o preset **Other**.
+4. Não defina comando de build, diretório de saída ou variável de ambiente.
+5. Faça o deploy.
+
+Depois de receber um domínio público, caso queira criar um `sitemap.xml`, preencha-o com a URL real do deploy. Ele não é incluído agora para não publicar um endereço fictício.
+
+## Qualidade e validação
+
+O workflow em [`.github/workflows/ci.yml`](.github/workflows/ci.yml) executa `node --check` em todos os JavaScripts e confirma a presença dos arquivos estáticos essenciais a cada push e pull request.
+
+## Limitações reais
+
+- Os dados não são compartilhados automaticamente entre dispositivos.
+- Limpar os dados do site ou do navegador pode apagar os registros locais.
+- O cache offline passa a funcionar depois de uma primeira visita com conexão.
+- Não há autenticação, colaboração, integração de calendário, lembretes do sistema ou sincronização em nuvem nesta versão.
 
 ## Licença e uso
 
-Projeto destinado a estudo e portfólio. Você pode usar esta base como referência, mantendo os avisos sobre persistência local e sem usar dados pessoais reais em demonstrações.
-
-Sugestão de novo nome para o repositório remoto: **`agendaflow`**.
+Projeto para estudo e portfólio. Use dados fictícios em capturas de tela e demonstrações públicas, e mantenha claro para outras pessoas que os dados são armazenados localmente no navegador.

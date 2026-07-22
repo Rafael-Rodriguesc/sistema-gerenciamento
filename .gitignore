@@ -23,7 +23,9 @@ desktop.ini
 .vscode/
 .agents/
 
-# Artefatos locais da versao Java preservados apenas no computador
+# Artefatos de build e distribuição local
+dist/
+build/
 **/target/
 **/out/
 *.class

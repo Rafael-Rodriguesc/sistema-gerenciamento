@@ -10,10 +10,6 @@ permissions:
 jobs:
   validar:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd
-
     steps:
       - name: Obter código
         uses: actions/checkout@v4
@@ -25,13 +21,15 @@ jobs:
 
       - name: Validar JavaScript
         run: |
-          for arquivo in scripts/*.js sw.js; do
-            node --check "$arquivo"
-          done
+          find assets/js -type f -name "*.js" -print0 | xargs -0 -r -n1 node --check
+          node --check service-worker.js
 
       - name: Validar arquivos estáticos
         run: |
           test -f index.html
           test -f 404.html
           test -f manifest.webmanifest
-          test -f styles/app.css
+          test -f assets/css/base.css
+          test -f assets/css/layout.css
+          test -f assets/css/components.css
+          test -f assets/css/pages.css

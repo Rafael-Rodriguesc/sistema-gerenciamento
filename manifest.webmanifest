@@ -1,13 +1,13 @@
 {
-  "name": "AgendaFlow",
+  "name": "AgendaFlow — Organizador pessoal",
   "short_name": "AgendaFlow",
-  "description": "Gerenciamento local de agenda para profissionais e pequenos negócios.",
+  "description": "Organizador pessoal local para tarefas, hábitos, compromissos, notas e foco.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f7fb",
-  "theme_color": "#4858d8",
+  "background_color": "#f7f7fc",
+  "theme_color": "#5b5bd6",
   "icons": [
     {
       "src": "favicon.svg",
