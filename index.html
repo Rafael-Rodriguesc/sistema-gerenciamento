@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="AgendaFlow: organizador pessoal de rotina, tarefas, compromissos, hábitos, notas e foco.">
-    <meta name="theme-color" content="#5b5bd6">
+    <meta name="description" content="AgendaFlow: organizador pessoal local de rotina, tarefas, compromissos, hábitos, metas e notas.">
+    <meta name="theme-color" content="#171923">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="AgendaFlow">
     <meta property="og:title" content="AgendaFlow | Organize o seu ritmo">
-    <meta property="og:description" content="Planeje tarefas, hábitos, compromissos e momentos de foco diretamente no navegador.">
+    <meta property="og:description" content="Planeje tarefas, hábitos, compromissos, metas e notas diretamente no navegador.">
     <title>AgendaFlow | Meu organizador pessoal</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="manifest.webmanifest">
@@ -22,33 +22,37 @@
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header class="topbar">
-        <button class="icon-button menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="navegacao">☰</button>
+        <button class="icon-button menu-toggle" type="button" aria-label="Recolher navegação" title="Recolher navegação" aria-expanded="true" aria-controls="navegacao"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <a class="brand" href="#meu-dia" aria-label="AgendaFlow, Meu Dia"><span class="brand-mark" aria-hidden="true">✓</span><span>Agenda<span>Flow</span></span></a>
         <div class="topbar-actions">
-            <button class="icon-button" id="theme-toggle" type="button" aria-label="Alternar modo escuro" title="Alternar modo escuro">◐</button>
+            <time class="topbar-date desktop-only" id="topbar-date"></time>
+            <button class="icon-button" id="theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2m-3.64-5.36 1.41-1.41M5.23 18.77l1.41-1.41m0-10.12L5.23 5.83m13.54 12.94-1.41-1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg></button>
             <button class="button button-quiet desktop-only" id="export-json" type="button">Exportar backup</button>
             <button class="button button-primary desktop-only" type="button" data-action="new-task">+ Tarefa</button>
+            <button class="profile-trigger" type="button" data-action="edit-profile" aria-label="Abrir perfil"><span class="profile-avatar" id="topbar-avatar">AF</span><span class="desktop-only" id="topbar-name">Seu perfil</span></button>
         </div>
     </header>
 
     <div class="app-shell">
         <aside class="sidebar" id="navegacao" aria-label="Navegação principal">
             <nav>
-                <a href="#meu-dia" data-route="meu-dia"><span aria-hidden="true">◈</span> Meu Dia</a>
-                <a href="#tarefas" data-route="tarefas"><span aria-hidden="true">✓</span> Minhas Tarefas</a>
-                <a href="#rotinas" data-route="rotinas"><span aria-hidden="true">◌</span> Minhas Rotinas</a>
-                <a href="#compromissos" data-route="compromissos"><span aria-hidden="true">◷</span> Meus Compromissos</a>
-                <a href="#notas" data-route="notas"><span aria-hidden="true">▤</span> Minhas Notas</a>
-                <a href="#foco" data-route="foco"><span aria-hidden="true">◒</span> Foco</a>
+                <a href="#meu-dia" data-route="meu-dia" aria-label="Meu Dia" title="Meu Dia"><span aria-hidden="true">◈</span><span class="nav-label">Meu Dia</span></a>
+                <a href="#tarefas" data-route="tarefas" aria-label="Minhas Tarefas" title="Minhas Tarefas"><span aria-hidden="true">✓</span><span class="nav-label">Minhas Tarefas</span></a>
+                <a href="#rotinas" data-route="rotinas" aria-label="Minhas Rotinas" title="Minhas Rotinas"><span aria-hidden="true">◌</span><span class="nav-label">Minhas Rotinas</span></a>
+                <a href="#compromissos" data-route="compromissos" aria-label="Meus Compromissos" title="Meus Compromissos"><span aria-hidden="true">◷</span><span class="nav-label">Meus Compromissos</span></a>
+                <a href="#calendario" data-route="calendario" aria-label="Calendário" title="Calendário"><span aria-hidden="true">▦</span><span class="nav-label">Calendário</span></a>
+                <a href="#metas" data-route="metas" aria-label="Metas pessoais" title="Metas pessoais"><span aria-hidden="true">◎</span><span class="nav-label">Metas pessoais</span></a>
+                <a href="#notas" data-route="notas" aria-label="Minhas Notas" title="Minhas Notas"><span aria-hidden="true">▤</span><span class="nav-label">Minhas Notas</span></a>
             </nav>
 
             <div class="sidebar-section">
                 <p class="sidebar-label">Seus dados</p>
-                <button class="sidebar-button" id="import-json" type="button"><span aria-hidden="true">↥</span> Importar backup</button>
+                <button class="sidebar-button" id="import-json" type="button"><span aria-hidden="true">↥</span><span class="nav-label">Importar backup</span></button>
                 <input id="import-file" type="file" accept="application/json,.json" hidden>
             </div>
 
-            <a class="about-link" href="#sobre" data-route="sobre"><span aria-hidden="true">i</span> Sobre o AgendaFlow</a>
+            <button class="sidebar-profile" type="button" data-action="edit-profile"><span class="profile-avatar" id="sidebar-avatar">AF</span><span><strong id="sidebar-name">Seu perfil</strong><small>Configurações locais</small></span></button>
+            <a class="about-link" href="#sobre" data-route="sobre" aria-label="Sobre o AgendaFlow" title="Sobre o AgendaFlow"><span aria-hidden="true">i</span><span class="nav-label">Sobre o AgendaFlow</span></a>
         </aside>
 
         <main id="conteudo" tabindex="-1"><div id="app" aria-live="polite"></div></main>
@@ -64,11 +68,13 @@
     <script src="assets/js/core/storage.js"></script>
     <script src="assets/js/core/ui.js"></script>
     <script src="assets/js/modules/dashboard.js"></script>
+    <script src="assets/js/modules/metas.js"></script>
+    <script src="assets/js/modules/calendario.js"></script>
+    <script src="assets/js/modules/perfil.js"></script>
     <script src="assets/js/modules/tarefas.js"></script>
     <script src="assets/js/modules/rotinas.js"></script>
     <script src="assets/js/modules/compromissos.js"></script>
     <script src="assets/js/modules/notas.js"></script>
-    <script src="assets/js/modules/foco.js"></script>
     <script src="assets/js/app.js"></script>
 </body>
 </html>

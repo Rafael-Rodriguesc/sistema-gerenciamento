@@ -133,6 +133,10 @@
 .modal-open { overflow: hidden; }
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modal-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.modal-backdrop.is-closing { animation: backdrop-out .16s ease both; }
+.modal-backdrop.is-closing .modal { animation: modal-out .16s ease both; }
+@keyframes backdrop-out { to { opacity: 0; } }
+@keyframes modal-out { to { opacity: 0; transform: translateY(7px) scale(.985); } }
 
 .toast-region { position: fixed; z-index: 70; right: 1rem; bottom: 1rem; display: grid; width: min(360px, calc(100vw - 2rem)); gap: .6rem; }
 .toast { padding: .85rem 1rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); color: var(--text); font-size: .9rem; font-weight: 650; animation: toast-in .24s ease both; }
@@ -152,3 +156,20 @@
     .modal-backdrop { align-items: end; padding: 0; }
     .modal { max-height: 92vh; border-radius: 18px 18px 0 0; }
 }
+
+.button.is-loading { position: relative; color: transparent !important; }
+.button.is-loading::after { position: absolute; width: .9rem; height: .9rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; color: #fff; content: ""; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast-action { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.toast-action button { flex: 0 0 auto; padding: .32rem .48rem; border: 0; border-radius: 7px; background: var(--primary-soft); color: var(--primary-strong); font-size: .78rem; font-weight: 800; }
+.skeleton-line, .skeleton-panel { display: block; border-radius: 999px; background: linear-gradient(90deg, var(--surface-muted) 25%, color-mix(in srgb, var(--surface-muted) 55%, var(--surface)) 50%, var(--surface-muted) 75%); background-size: 200% 100%; animation: skeleton-pulse 1.2s ease-in-out infinite; }
+.skeleton-header { min-height: 83px; }
+.skeleton-header > div { display: grid; gap: .7rem; }
+.skeleton-line { height: .75rem; }
+.skeleton-line.short { width: 26%; }
+.skeleton-line.medium { width: 54%; height: 2rem; }
+.skeleton-line.long { width: min(100%, 430px); height: 2.3rem; }
+.skeleton-card { min-height: 128px; }
+.skeleton-panel { min-height: 255px; border-radius: var(--radius); }
+@keyframes skeleton-pulse { to { background-position: -200% 0; } }

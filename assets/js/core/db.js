@@ -2,8 +2,8 @@
     "use strict";
 
     const DB_NAME = "AgendaFlowPersonalDB";
-    const DB_VERSION = 1;
-    const STORES = ["tarefas", "habitos", "historicoHabitos", "compromissos", "notas", "sessoesFoco"];
+    const DB_VERSION = 2;
+    const STORES = ["tarefas", "habitos", "historicoHabitos", "compromissos", "notas", "sessoesFoco", "metas", "perfil"];
     let promessaBanco;
 
     function criarStore(db, nome, indices) {
@@ -25,6 +25,8 @@
                 criarStore(db, "compromissos", [["porData", "data"], ["porStatus", "status"]]);
                 criarStore(db, "notas", [["porFixada", "fixada"], ["porAtualizacao", "atualizadaEm"]]);
                 criarStore(db, "sessoesFoco", [["porData", "data"], ["porTarefa", "tarefaId"]]);
+                criarStore(db, "metas", [["porPrazo", "prazo"], ["porStatus", "status"], ["porCategoria", "categoria"]]);
+                criarStore(db, "perfil", [["porAtualizacao", "atualizadaEm"]]);
             };
             request.onsuccess = () => resolve(request.result);
             request.onerror = () => reject(request.error || new Error("Não foi possível abrir os seus dados locais."));

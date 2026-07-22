@@ -1,17 +1,18 @@
 # AgendaFlow
 
-O **AgendaFlow** é um organizador pessoal de rotina e produtividade. Ele reúne tarefas, hábitos, compromissos, notas e sessões de foco em uma única aplicação leve que funciona diretamente no navegador.
+O **AgendaFlow** é um organizador pessoal de rotina e produtividade. Ele reúne tarefas, hábitos, compromissos, metas e notas em uma única aplicação leve que funciona diretamente no navegador.
 
 > Os seus dados são pessoais e ficam no IndexedDB do navegador. O AgendaFlow não usa API, servidor, conta ou banco de dados externo.
 
 ## ✨ Funcionalidades
 
-- **Meu Dia**: saudação, data atual, resumo de tarefas, prioridades, próximos compromissos, rotinas, notas fixadas e sessões de foco concluídas.
+- **Meu Dia**: saudação, data atual, resumo de tarefas, prioridades, próximos compromissos, rotinas, produtividade semanal e sugestões determinísticas baseadas nos dados locais.
 - **Minhas Tarefas**: criação, edição, exclusão, conclusão, busca e filtros por status, categoria, prioridade e data. Tarefas atrasadas e prioritárias recebem destaque.
 - **Minhas Rotinas**: hábitos diários, semanais ou personalizados, com pausa, reativação, histórico, progresso do dia e sequência de dias concluídos.
 - **Meus Compromissos**: agenda pessoal com criação, edição, conclusão, cancelamento, filtros e bloqueio de horários sobrepostos.
+- **Calendário e metas**: visão mensal dos compromissos, criação rápida por dia e metas pessoais com prazo, progresso e vínculo opcional a tarefas ou rotinas.
+- **Perfil local**: nome, avatar por iniciais, tema, horário de trabalho e preferência de visualização armazenados no IndexedDB.
 - **Minhas Notas**: notas com categorias, cores, busca, edição, exclusão e fixação no painel inicial.
-- **Foco**: temporizador Pomodoro configurável, associação opcional a uma tarefa e histórico de sessões concluídas no dia.
 - **Seus dados**: backup completo em JSON, importação validada e exportação CSV de tarefas e compromissos.
 - **Experiência**: modo claro/escuro, interface responsiva, modais acessíveis, confirmação antes de exclusões, toasts e PWA para uso offline após a primeira visita.
 
@@ -36,7 +37,9 @@ O AgendaFlow usa o **IndexedDB**, um banco de dados embutido no navegador. As co
 - `historicoHabitos`
 - `compromissos`
 - `notas`
-- `sessoesFoco`
+- `sessoesFoco` (coleção legada preservada para compatibilidade com backups anteriores)
+- `metas`
+- `perfil`
 
 Os registros continuam disponíveis depois de atualizar ou fechar a página, desde que ela seja aberta no mesmo navegador e no mesmo dispositivo. Eles não são sincronizados automaticamente entre dispositivos, perfis ou navegadores. Exporte um backup JSON antes de limpar os dados do navegador ou trocar de dispositivo.
 
@@ -80,8 +83,10 @@ Navegador
         │   ├── tarefas.js
         │   ├── rotinas.js
         │   ├── compromissos.js
+        │   ├── calendario.js
+        │   ├── metas.js
         │   ├── notas.js
-        │   └── foco.js
+        │   └── perfil.js
         └── app.js                                   # rotas e fluxos da aplicação
 ```
 
@@ -93,10 +98,10 @@ Não é preciso instalar dependências, banco de dados ou configurar credenciais
 
 1. Abra este repositório no VS Code.
 2. Clique em `index.html` com o botão direito e selecione **Open with Live Server**.
-4. Se necessário, configure a extensão para usar a porta `5500`.
-5. Abra a URL exibida, normalmente `http://localhost:5500`.
+3. Se necessário, configure a extensão para usar a porta `5500`.
+4. Abra a URL exibida, normalmente `http://localhost:5500`.
 
-Também é possível servir a pasta `FrontEnd` com qualquer servidor HTTP estático. Evite abrir o arquivo diretamente com `file://`: o Service Worker requer uma origem HTTP(S), embora a interface possa carregar.
+Também é possível servir a raiz deste repositório com qualquer servidor HTTP estático. Evite abrir o arquivo diretamente com `file://`: o Service Worker requer uma origem HTTP(S), embora a interface possa carregar.
 
 ## Backup e arquivos CSV
 

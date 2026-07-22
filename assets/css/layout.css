@@ -38,9 +38,9 @@
 }
 
 .topbar-actions { display: flex; align-items: center; gap: .55rem; margin-left: auto; }
-.menu-toggle { display: none; }
+.menu-toggle { display: grid; }
 
-.app-shell { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: calc(100vh - 66px); }
+.app-shell { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: calc(100vh - 66px); transition: grid-template-columns .24s ease; }
 
 .sidebar {
     position: sticky;
@@ -52,6 +52,7 @@
     padding: 1.4rem .9rem 1rem;
     border-right: 1px solid var(--border);
     background: var(--surface);
+    transition: width .24s ease, padding .24s ease, background-color .22s ease, border-color .22s ease, transform .22s ease;
 }
 
 .sidebar nav { display: grid; gap: .25rem; }
@@ -74,7 +75,7 @@
 
 .sidebar nav a:hover, .sidebar-button:hover, .about-link:hover { background: var(--surface-muted); color: var(--text); }
 .sidebar nav a.is-active { background: var(--primary-soft); color: var(--primary-strong); }
-.sidebar nav a span, .sidebar-button span, .about-link span { width: 1rem; text-align: center; font-size: 1rem; }
+.sidebar nav a > span:first-child, .sidebar-button > span:first-child, .about-link > span:first-child { width: 1rem; flex: 0 0 1rem; text-align: center; font-size: 1rem; }
 
 .sidebar-section { padding-top: .2rem; border-top: 1px solid var(--border); }
 .sidebar-label { margin: .95rem .75rem .4rem; color: var(--text-muted); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
@@ -106,4 +107,33 @@ main { min-width: 0; padding: clamp(1rem, 3vw, 2.5rem); }
     .desktop-only { display: none !important; }
 }
 
-@media (min-width: 761px) { .menu-toggle { display: none; } }
+@media (min-width: 761px) {
+    .sidebar-recolhida .app-shell { grid-template-columns: 76px minmax(0, 1fr); }
+    .sidebar-recolhida .sidebar { padding-inline: .65rem; }
+    .sidebar-recolhida .sidebar nav a, .sidebar-recolhida .about-link { justify-content: center; padding-inline: .5rem; }
+    .sidebar-recolhida .sidebar nav a.is-active::before { left: -.65rem; }
+    .sidebar-recolhida .nav-label, .sidebar-recolhida .sidebar-section, .sidebar-recolhida .sidebar-profile > span:last-child { display: none; }
+    .sidebar-recolhida .sidebar-profile { justify-content: center; padding-inline: .4rem; }
+}
+
+.topbar-date { color: var(--text-muted); font-size: .8rem; font-weight: 700; text-transform: capitalize; }
+.icon-button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.profile-trigger, .sidebar-profile { display: flex; align-items: center; gap: .55rem; border: 0; background: transparent; color: var(--text); text-align: left; }
+.profile-trigger { padding: .22rem .32rem; border-radius: 999px; font-size: .84rem; font-weight: 760; }
+.profile-trigger:hover { background: var(--surface-muted); }
+.profile-avatar { display: inline-grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border)); border-radius: 50%; background: linear-gradient(145deg, var(--primary), #918cec); color: #fff; font-size: .72rem; font-weight: 850; letter-spacing: .02em; box-shadow: 0 5px 12px color-mix(in srgb, var(--primary) 24%, transparent); }
+.sidebar-profile { width: 100%; margin-top: auto; padding: .72rem .68rem; border: 1px solid transparent; border-radius: 12px; }
+.sidebar-profile:hover { border-color: var(--border); background: var(--surface-muted); }
+.sidebar-profile > span:last-child { display: grid; gap: .05rem; min-width: 0; }
+.sidebar-profile strong { overflow: hidden; font-size: .85rem; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-profile small { color: var(--text-muted); font-size: .72rem; }
+.sidebar .about-link { margin-top: 0; }
+.sidebar nav a { position: relative; }
+.sidebar nav a.is-active::before { position: absolute; left: -.35rem; width: 3px; height: 20px; border-radius: 99px; background: var(--primary); content: ""; }
+.modo-compacto .task-row, .modo-compacto .appointment-row { padding-block: .62rem; }
+.modo-compacto .content-card { padding: .9rem; }
+
+@media (max-width: 760px) {
+    .profile-trigger { padding: 0; }
+    .sidebar-profile { margin-top: auto; }
+}

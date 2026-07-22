@@ -1,4 +1,4 @@
-const CACHE_NAME = "agendaflow-pessoal-v1";
+const CACHE_NAME = "agendaflow-pessoal-v3";
 const ASSETS = [
     "./",
     "./index.html",
@@ -14,11 +14,13 @@ const ASSETS = [
     "./assets/js/core/storage.js",
     "./assets/js/core/ui.js",
     "./assets/js/modules/dashboard.js",
+    "./assets/js/modules/metas.js",
+    "./assets/js/modules/calendario.js",
+    "./assets/js/modules/perfil.js",
     "./assets/js/modules/tarefas.js",
     "./assets/js/modules/rotinas.js",
     "./assets/js/modules/compromissos.js",
     "./assets/js/modules/notas.js",
-    "./assets/js/modules/foco.js",
     "./assets/js/app.js"
 ];
 
