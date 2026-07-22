@@ -103,7 +103,7 @@ A API responde em http://localhost:8080.
 
 ### 5. Abra o frontend na porta 5500
 
-No VS Code, abra FrontEnd/HTML/index.html usando **Open with Live Server**. Configure o Live Server na porta 5500:
+No VS Code, use `FrontEnd` como pasta raiz do servidor estático e abra `FrontEnd/index.html` usando **Open with Live Server**. A página de entrada redireciona para a tela existente em `HTML/login.html`, preservando os caminhos locais atuais. Configure o Live Server na porta 5500:
 
 ~~~json
 {
@@ -111,7 +111,7 @@ No VS Code, abra FrontEnd/HTML/index.html usando **Open with Live Server**. Conf
 }
 ~~~
 
-O endereço local será normalmente http://localhost:5500/FrontEnd/HTML/index.html ou http://127.0.0.1:5500/FrontEnd/HTML/index.html.
+Quando `FrontEnd` for a raiz do servidor, o endereço será normalmente http://localhost:5500/index.html ou http://127.0.0.1:5500/index.html. Se o Live Server usar a raiz `Sistema-agendamento`, abra http://localhost:5500/FrontEnd/index.html. Abrir diretamente `HTML/login.html` também continua funcionando em ambos os casos.
 
 ## Como testar a API
 
@@ -146,7 +146,7 @@ Por padrão, a API aceita somente:
 
 Para outra origem, defina BIOCLIN_CORS_ORIGINS com cada origem autorizada. Não use * em produção.
 
-A URL do frontend é centralizada em [config.js](Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd/JavaScript/config.js). Em deploy, defina window.BIOCLIN_API_URL antes dos scripts da aplicação com a URL real da API. O padrão local é http://localhost:8080/api.
+A URL do frontend é centralizada em [config.js](Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd/JavaScript/config.js), com uma única configuração pública em [runtime-config.js](Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd/JavaScript/runtime-config.js). O padrão local continua sendo http://localhost:8080/api. Quando existir uma API pública, informe sua URL somente em `apiUrl` no arquivo de runtime ou em `window.BIOCLIN_API_URL` antes dos scripts da aplicação.
 
 ## 🐳 Docker
 
@@ -159,6 +159,15 @@ docker run --rm --env-file .env -p 8080:8080 bioclin-api
 
 Quando o MySQL estiver na máquina Windows ou macOS, a URL JDBC no contêiner normalmente usa host.docker.internal no lugar de localhost. Em Linux, ajuste a rede conforme o ambiente. O banco não é incluído na imagem.
 
+## Publicar o frontend no Vercel
+
+1. Importe o repositório no Vercel e selecione `Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd` como **Root Directory**.
+2. Use o preset **Other**. Não há comando de build nem diretório de saída gerado: o Vercel serve os arquivos estáticos dessa pasta.
+3. O `index.html` e o `404.html` na raiz do frontend são suficientes para a entrada e a página não encontrada; por isso não é necessário criar `vercel.json`.
+4. Quando existir uma API pública, atualize somente `JavaScript/runtime-config.js` com sua URL `/api` e faça um novo deploy. Nunca inclua credenciais no frontend ou no Vercel.
+5. Adicione ao backend a origem HTTPS exata fornecida pelo Vercel em `BIOCLIN_CORS_ORIGINS`.
+
+O `robots.txt` permite a indexação básica. Gere o sitemap definitivo apenas depois que houver um domínio canônico, usando [sitemap.xml.example](Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd/sitemap.xml.example) como modelo.
 ## Uso em portfólio
 
 > **Nota de segurança:** as telas de login e perfil funcionam somente em modo demonstração. Não existe endpoint de autenticação, sessão de usuário ou persistência de perfil; elas não devem ser usadas como controle de acesso.
