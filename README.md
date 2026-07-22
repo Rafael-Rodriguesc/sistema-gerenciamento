@@ -20,49 +20,6 @@ O **BioClin** é um sistema de gestão clínica para portfólio. Ele permite adm
 
 > A arquitetura atual usa Java/JDBC, e não Spring Boot. Ela foi preservada intencionalmente.
 
-## Arquitetura
-
-~~~
-Frontend (Live Server :5500)
-          │ fetch / JSON
-          ▼
-API Java (porta 8080)
-          │ JDBC + PreparedStatement
-          ▼
-MySQL (BioClin)
-~~~
-
-O frontend contém as telas, modais e toasts. A API contém os controllers, modelos e DAOs. Os DAOs executam consultas parametrizadas e o MySQL persiste os cadastros e agendamentos.
-
-## Estrutura de pastas
-
-~~~
-Sistema-Agendamento/
-├── .github/workflows/ci.yml
-├── .gitignore
-├── README.md
-└── Sistema-Agendamento-Full-Stack/
-    └── Sistema-agendamento/
-        ├── BackEnd/
-        │   ├── Main.java
-        │   ├── iniciar-api.ps1
-        │   └── src/
-        │       ├── api/          # servidor e controllers REST
-        │       ├── dao/          # JDBC e acesso a dados
-        │       ├── database/     # conexão MySQL
-        │       └── model/        # entidades
-        ├── FrontEnd/
-        │   ├── CSS/
-        │   ├── HTML/
-        │   └── JavaScript/
-        ├── database/
-        │   ├── banco.sql         # schema e migração não destrutiva
-        │   └── inserts.sql       # dados fictícios opcionais
-        ├── .env.example
-        ├── Dockerfile
-        └── pom.xml
-~~~
-
 ## Pré-requisitos
 
 - Git, JDK 17+, Maven 3.9+, MySQL 8+ e Node.js 20+.
@@ -201,46 +158,6 @@ docker run --rm --env-file .env -p 8080:8080 bioclin-api
 ~~~
 
 Quando o MySQL estiver na máquina Windows ou macOS, a URL JDBC no contêiner normalmente usa host.docker.internal no lugar de localhost. Em Linux, ajuste a rede conforme o ambiente. O banco não é incluído na imagem.
-
-## Futuro deploy
-
-Publique frontend e API em origens HTTPS separadas, mantenha o MySQL em rede privada, configure BIOCLIN_CORS_ORIGINS com a origem final do frontend e forneça BIOCLIN_DB_* pelo gerenciador de segredos da hospedagem. Atualize window.BIOCLIN_API_URL para a URL final da API. Este repositório não possui domínio, conta de hospedagem ou URL pública configurados.
-
-## 🔐 Segurança e GitHub
-
-- [.gitignore](.gitignore) ignora .env, senhas, tokens, certificados, logs, classes, JARs e diretórios de build.
-- [.env.example](Sistema-Agendamento-Full-Stack/Sistema-agendamento/.env.example) possui apenas nomes de variáveis e valores vazios.
-- O MySQL Connector/J é resolvido pelo Maven; não copie nem versione JARs manualmente.
-- Versione database/banco.sql, pois ele instala o schema. Não versione backups, dumps de produção ou dados privados.
-- Para produção, use variáveis de ambiente ou um gerenciador de segredos; nunca coloque credenciais em código, README ou Git.
-
-## 🧪 Verificações antes do commit
-
-No diretório Sistema-agendamento:
-
-~~~powershell
-mvn clean package
-Get-ChildItem FrontEnd\JavaScript -Filter *.js | ForEach-Object { node --check $_.FullName }
-git diff --check
-~~~
-
-O workflow [ci.yml](.github/workflows/ci.yml) executa a compilação Maven, a checagem dos JavaScripts e a validação das referências HTML no GitHub Actions.
-
-## ❗ Problemas comuns
-
-| Situação | Solução |
-| --- | --- |
-| API indisponível | Confirme que a API está ativa, que a porta é 8080 e que /api/pacientes responde. |
-| Driver MySQL não encontrado | Execute mvn clean package com acesso ao repositório Maven; o Connector/J está no pom.xml. |
-| Erro de senha | Confirme usuário, senha, host, porta e banco no MySQL; reinicie a API após corrigir as variáveis. |
-| Erro CORS | Use localhost:5500 ou 127.0.0.1:5500, ou adicione a origem exata em BIOCLIN_CORS_ORIGINS. |
-| Porta 8080 ocupada | Encerre o processo que usa a porta ou altere BIOCLIN_API_PORT e a configuração do frontend. |
-| Live Server fora da 5500 | Ajuste liveServer.settings.port para 5500 ou permita a nova origem no CORS. |
-
-## Como parar a API
-
-- Localmente: pressione Ctrl + C no terminal da API.
-- Com Docker: pressione Ctrl + C no terminal do docker run ou execute docker stop <ID_DO_CONTAINER>.
 
 ## Uso em portfólio
 
