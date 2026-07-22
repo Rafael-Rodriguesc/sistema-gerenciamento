@@ -35,7 +35,7 @@ function configurarFormulario() {
             return;
         }
 
-        window.mostrarToast("Perfil atualizado com sucesso.", "sucesso");
+        window.mostrarToast("Modo demonstração: as alterações de perfil não são persistidas.", "sucesso");
     });
 }
 

@@ -1,51 +1,41 @@
 package src.database;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-public class Conexao {
 
-    // Configurações do Banco de Dados
+public final class Conexao {
+    private Conexao() {
+    }
 
-    private static final String URL =
-            "jdbc:mysql://localhost:3306/BioClin";
-
-    private static final String USUARIO = "root";
-
-    private static final String SENHA = "";
-
-    // Método de Conexão
-
-    public static Connection getConnection() {
-
-        Connection conexao = null;
-
+    public static Connection getConnection() throws SQLException {
         try {
-
             Class.forName("com.mysql.cj.jdbc.Driver");
-
-            conexao = DriverManager.getConnection(
-                    URL,
-                    USUARIO,
-                    SENHA
-            );
-
-            System.out.println("Conexão realizada com sucesso!");
-
         } catch (ClassNotFoundException e) {
-
-            System.out.println("Driver JDBC não encontrado.");
-
-            e.printStackTrace();
-
-        } catch (SQLException e) {
-
-            System.out.println("Erro ao conectar ao banco de dados.");
-
-            e.printStackTrace();
-
+            throw new SQLException("Driver JDBC do MySQL nao encontrado. Inclua o MySQL Connector/J no classpath.", e);
         }
 
-        return conexao;
+        try {
+            return DriverManager.getConnection(
+                    valorObrigatorio("BIOCLIN_DB_URL"),
+                    valorObrigatorio("BIOCLIN_DB_USER"),
+                    senha()
+            );
+        } catch (SQLException e) {
+            throw new SQLException("Nao foi possivel conectar ao MySQL. Verifique BIOCLIN_DB_URL, BIOCLIN_DB_USER e BIOCLIN_DB_PASSWORD.", e);
+        }
+    }
 
+    private static String senha() {
+        String valor = System.getenv("BIOCLIN_DB_PASSWORD");
+        return valor == null ? "" : valor;
+    }
+
+    private static String valorObrigatorio(String nome) throws SQLException {
+        String valor = System.getenv(nome);
+        if (valor == null || valor.trim().isEmpty()) {
+            throw new SQLException("Defina a variavel de ambiente " + nome + " antes de iniciar a API.");
+        }
+        return valor;
     }
 }

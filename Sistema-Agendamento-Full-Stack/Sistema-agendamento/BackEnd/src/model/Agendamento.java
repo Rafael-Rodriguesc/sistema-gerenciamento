@@ -20,6 +20,8 @@ public class Agendamento {
 
     private String status;
 
+    private String observacoes;
+
     // Construtores
 
     public Agendamento() {
@@ -74,6 +76,10 @@ public class Agendamento {
         return status;
     }
 
+    public String getObservacoes() {
+        return observacoes;
+    }
+
     // Setters
 
     public void setId(int id) {
@@ -102,6 +108,10 @@ public class Agendamento {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public void setObservacoes(String observacoes) {
+        this.observacoes = observacoes;
     }
 
     // toString

@@ -17,7 +17,7 @@ loginForm.addEventListener("submit", function (event) {
         return;
     }
 
-    window.mostrarToast("Login realizado com sucesso.", "sucesso");
+    window.mostrarToast("Entrando no modo demonstração. A autenticação ainda não é validada pela API.", "sucesso");
     window.setTimeout(() => {
         window.location.href = "dashboard.html";
     }, 300);

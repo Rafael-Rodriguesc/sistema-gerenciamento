@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +18,6 @@ public class PacienteDAO {
     public void cadastrar(Paciente paciente) {
         try {
             cadastrarComRetorno(paciente);
-            System.out.println("Paciente cadastrado com sucesso!");
         } catch (SQLException e) {
             System.err.println("Erro ao cadastrar paciente: " + e.getMessage());
         }
@@ -26,10 +26,10 @@ public class PacienteDAO {
     public Paciente cadastrarComRetorno(Paciente paciente) throws SQLException {
         String sql = "INSERT INTO pacientes (nome, cpf, data_nascimento, sexo, telefone, email, endereco, cidade, estado, cep, convenio, observacoes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conexao = abrirConexao();
+        try (Connection conexao = Conexao.getConnection();
              PreparedStatement stmt = conexao.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            preencherParametrosCadastro(stmt, paciente);
+            preencherDados(stmt, paciente);
             stmt.executeUpdate();
 
             try (ResultSet chaves = stmt.getGeneratedKeys()) {
@@ -37,22 +37,7 @@ public class PacienteDAO {
                     paciente.setId(chaves.getInt(1));
                 }
             }
-
             return paciente;
-        }
-    }
-
-    public boolean cpfExiste(String cpf) throws SQLException {
-        String sql = "SELECT 1 FROM pacientes WHERE REPLACE(REPLACE(cpf, '.', ''), '-', '') = ? LIMIT 1";
-
-        try (Connection conexao = abrirConexao();
-             PreparedStatement stmt = conexao.prepareStatement(sql)) {
-
-            stmt.setString(1, cpf.replaceAll("\\D", ""));
-
-            try (ResultSet rs = stmt.executeQuery()) {
-                return rs.next();
-            }
         }
     }
 
@@ -66,79 +51,111 @@ public class PacienteDAO {
     }
 
     public List<Paciente> listarTodos() throws SQLException {
-        String sql = "SELECT * FROM pacientes ORDER BY id DESC";
-        List<Paciente> lista = new ArrayList<>();
+        String sql = "SELECT * FROM pacientes ORDER BY nome";
+        List<Paciente> pacientes = new ArrayList<>();
 
-        try (Connection conexao = abrirConexao();
+        try (Connection conexao = Conexao.getConnection();
              PreparedStatement stmt = conexao.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
-                lista.add(mapearPaciente(rs));
+                pacientes.add(mapear(rs));
             }
         }
-
-        return lista;
+        return pacientes;
     }
 
     public Paciente buscarPorId(int id) {
-        String sql = "SELECT * FROM pacientes WHERE id = ?";
-
-        try (Connection conexao = abrirConexao();
-             PreparedStatement stmt = conexao.prepareStatement(sql)) {
-
-            stmt.setInt(1, id);
-
-            try (ResultSet rs = stmt.executeQuery()) {
-                return rs.next() ? mapearPaciente(rs) : null;
-            }
+        try {
+            return buscarPorIdComRetorno(id);
         } catch (SQLException e) {
             System.err.println("Erro ao buscar paciente: " + e.getMessage());
             return null;
         }
     }
 
-    public void atualizar(Paciente paciente) {
-        String sql = "UPDATE pacientes SET nome=?, cpf=?, data_nascimento=?, sexo=?, telefone=?, email=?, endereco=?, cidade=?, estado=?, cep=?, convenio=?, observacoes=? WHERE id=?";
+    public Paciente buscarPorIdComRetorno(int id) throws SQLException {
+        String sql = "SELECT * FROM pacientes WHERE id = ?";
 
-        try (Connection conexao = abrirConexao();
+        try (Connection conexao = Conexao.getConnection();
              PreparedStatement stmt = conexao.prepareStatement(sql)) {
 
-            preencherParametrosCadastro(stmt, paciente);
-            stmt.setInt(13, paciente.getId());
-            stmt.executeUpdate();
+            stmt.setInt(1, id);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next() ? mapear(rs) : null;
+            }
+        }
+    }
 
-            System.out.println("Paciente atualizado com sucesso!");
+    public boolean cpfExiste(String cpf) throws SQLException {
+        return cpfExiste(cpf, null);
+    }
+
+    public boolean cpfExiste(String cpf, Integer idIgnorado) throws SQLException {
+        String sql = idIgnorado == null
+                ? "SELECT 1 FROM pacientes WHERE REPLACE(REPLACE(cpf, '.', ''), '-', '') = ? LIMIT 1"
+                : "SELECT 1 FROM pacientes WHERE REPLACE(REPLACE(cpf, '.', ''), '-', '') = ? AND id <> ? LIMIT 1";
+
+        try (Connection conexao = Conexao.getConnection();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            stmt.setString(1, cpf.replaceAll("\\D", ""));
+            if (idIgnorado != null) {
+                stmt.setInt(2, idIgnorado);
+            }
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    public Paciente atualizarComRetorno(Paciente paciente) throws SQLException {
+        String sql = "UPDATE pacientes SET nome=?, cpf=?, data_nascimento=?, sexo=?, telefone=?, email=?, endereco=?, cidade=?, estado=?, cep=?, convenio=?, observacoes=? WHERE id=?";
+
+        try (Connection conexao = Conexao.getConnection();
+             PreparedStatement stmt = conexao.prepareStatement(sql)) {
+
+            preencherDados(stmt, paciente);
+            stmt.setInt(13, paciente.getId());
+            return stmt.executeUpdate() == 0 ? null : paciente;
+        }
+    }
+
+    public void atualizar(Paciente paciente) {
+        try {
+            atualizarComRetorno(paciente);
         } catch (SQLException e) {
             System.err.println("Erro ao atualizar paciente: " + e.getMessage());
         }
     }
 
-    public void excluir(int id) {
-        String sql = "DELETE FROM pacientes WHERE id=?";
+    public boolean excluirComRetorno(int id) throws SQLException {
+        String sql = "DELETE FROM pacientes WHERE id = ?";
 
-        try (Connection conexao = abrirConexao();
+        try (Connection conexao = Conexao.getConnection();
              PreparedStatement stmt = conexao.prepareStatement(sql)) {
-
             stmt.setInt(1, id);
-            stmt.executeUpdate();
+            return stmt.executeUpdate() > 0;
+        }
+    }
 
-            System.out.println("Paciente excluido com sucesso!");
+    public void excluir(int id) {
+        try {
+            excluirComRetorno(id);
         } catch (SQLException e) {
             System.err.println("Erro ao excluir paciente: " + e.getMessage());
         }
     }
 
-    private void preencherParametrosCadastro(PreparedStatement stmt, Paciente paciente) throws SQLException {
+    private void preencherDados(PreparedStatement stmt, Paciente paciente) throws SQLException {
         stmt.setString(1, paciente.getNome());
         stmt.setString(2, paciente.getCpf());
-
         if (paciente.getDataNascimento() == null) {
-            stmt.setNull(3, java.sql.Types.DATE);
+            stmt.setNull(3, Types.DATE);
         } else {
             stmt.setDate(3, Date.valueOf(paciente.getDataNascimento()));
         }
-
         stmt.setString(4, paciente.getSexo());
         stmt.setString(5, paciente.getTelefone());
         stmt.setString(6, paciente.getEmail());
@@ -150,7 +167,7 @@ public class PacienteDAO {
         stmt.setString(12, paciente.getObservacoes());
     }
 
-    private Paciente mapearPaciente(ResultSet rs) throws SQLException {
+    private Paciente mapear(ResultSet rs) throws SQLException {
         Paciente paciente = new Paciente();
         paciente.setId(rs.getInt("id"));
         paciente.setNome(rs.getString("nome"));
@@ -158,12 +175,10 @@ public class PacienteDAO {
         paciente.setTelefone(rs.getString("telefone"));
         paciente.setEmail(rs.getString("email"));
         paciente.setEndereco(rs.getString("endereco"));
-
         Date dataNascimento = rs.getDate("data_nascimento");
         if (dataNascimento != null) {
             paciente.setDataNascimento(dataNascimento.toLocalDate());
         }
-
         paciente.setSexo(rs.getString("sexo"));
         paciente.setCidade(rs.getString("cidade"));
         paciente.setEstado(rs.getString("estado"));
@@ -171,15 +186,5 @@ public class PacienteDAO {
         paciente.setConvenio(rs.getString("convenio"));
         paciente.setObservacoes(rs.getString("observacoes"));
         return paciente;
-    }
-
-    private Connection abrirConexao() throws SQLException {
-        Connection conexao = Conexao.getConnection();
-
-        if (conexao == null) {
-            throw new SQLException("Nao foi possivel conectar ao banco BioClin.");
-        }
-
-        return conexao;
     }
 }

@@ -22,7 +22,7 @@ function configurarPesquisa() {
 function configurarAcoes() {
     const tabela = document.getElementById("medicosTableBody");
 
-    tabela.addEventListener("click", evento => {
+    tabela.addEventListener("click", async evento => {
         const botao = evento.target.closest("button");
         if (!botao) {
             return;
@@ -36,8 +36,20 @@ function configurarAcoes() {
         }
 
         if (botao.classList.contains("btn-danger") && window.confirm("Deseja excluir " + medico + "?")) {
-            linha.remove();
-            window.mostrarToast("Médico removido da lista.", "sucesso");
+            if (!linha.dataset.id) {
+                window.mostrarToast("Aguarde a sincronização com a API antes de excluir.", "erro");
+                return;
+            }
+
+            botao.disabled = true;
+            try {
+                await window.BioClinApi.excluir("/medicos/" + linha.dataset.id);
+                linha.remove();
+                window.mostrarToast("Médico excluído com sucesso.", "sucesso");
+            } catch (erro) {
+                botao.disabled = false;
+                window.mostrarToast(erro.message, "erro");
+            }
         }
     });
 }

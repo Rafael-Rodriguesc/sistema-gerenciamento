@@ -62,6 +62,7 @@ CREATE TABLE IF NOT EXISTS agendamentos (
     data DATE NOT NULL,
     horario TIME NOT NULL,
     status VARCHAR(30) NOT NULL,
+    observacoes TEXT NULL,
     CONSTRAINT fk_agendamento_paciente
         FOREIGN KEY (paciente_id) REFERENCES pacientes(id),
     CONSTRAINT fk_agendamento_medico
@@ -112,6 +113,8 @@ CALL adicionar_coluna_se_ausente('medicos', 'observacoes', 'TEXT NULL')$$
 CALL adicionar_coluna_se_ausente('servicos', 'descricao', 'TEXT NULL')$$
 CALL adicionar_coluna_se_ausente('servicos', 'categoria', 'VARCHAR(100) NULL')$$
 CALL adicionar_coluna_se_ausente('servicos', 'status', 'VARCHAR(15) NOT NULL DEFAULT ''Ativo''')$$
+
+CALL adicionar_coluna_se_ausente('agendamentos', 'observacoes', 'TEXT NULL')$$
 
 DROP PROCEDURE adicionar_coluna_se_ausente$$
 

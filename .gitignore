@@ -1,75 +1,54 @@
+# Credenciais e configuracoes locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
 
-# Arquivos compilados Java
-
+# Java e ferramentas de build
 *.class
 *.jar
 *.war
 *.ear
+**/target/
+**/build/
+**/bin/
+**/out/
+.gradle/
 
-# Pastas de compilação
-
-bin/
-build/
-out/
-target/
-
-# Eclipse
-
-.settings/
-.metadata/
-.project
-.classpath
-
-# Visual Studio Code
-
-.vscode/
-
-# IntelliJ IDEA
-
+# IDEs e editores
 .idea/
 *.iml
+.project
+.classpath
+.settings/
+.vscode/
 
-# Arquivos do sistema operacional
+# Node e arquivos temporarios
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.orig
 
+# Dumps, backups e arquivos locais do MySQL
+*.sql.bak
+*.sql.gz
+*.dump
+*.backup
+*backup*.sql
+backups/
+mysql-data/
+
+# Sistema operacional e arquivos do Codex
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Logs
-
-*.log
-
-# Arquivos temporários
-
-*.tmp
-*.temp
-*.bak
-
-# Configurações locais (caso existam futuramente)
-
-.env
-.env.local
-
-# Arquivos de backup
-
-*.orig
-*.swp
-
-# Arquivos compilados Java
-*.class
-bin/
-out/
-target/
-
-# Eclipse
-.settings/
-.project
-.classpath
-
-# VS Code
-.vscode/
-
-# Sistema operacional
-.DS_Store
-Thumbs.db
 .agents/

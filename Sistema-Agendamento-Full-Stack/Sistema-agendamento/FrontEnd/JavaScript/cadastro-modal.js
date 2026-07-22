@@ -1,5 +1,4 @@
 (function () {
-    const API_BASE_URL = window.BIOCLIN_API_URL || "http://localhost:8080";
 
     const estados = [
         ["AC", "Acre"], ["AL", "Alagoas"], ["AP", "Amapá"], ["AM", "Amazonas"],
@@ -288,24 +287,15 @@
         botaoSalvar.textContent = "Salvando...";
 
         try {
-            const resposta = await fetch(API_BASE_URL + "/" + configuracao.rota, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(obterDadosFormulario(formulario))
-            });
-            const corpo = await resposta.json().catch(() => ({}));
-
-            if (!resposta.ok) {
-                aplicarErrosServidor(formulario, corpo.errors || {});
-                throw new Error(corpo.message || "Não foi possível salvar o cadastro.");
-            }
+            const corpo = await window.BioClinApi.criar(configuracao.rota, obterDadosFormulario(formulario));
 
             inserirRegistroNaTabela(configuracao, corpo.data);
             formulario.reset();
             fecharModal();
             window.mostrarToast(corpo.message || configuracao.sucesso, "sucesso");
         } catch (erro) {
-            if (!Object.keys(obterErrosAtivos(formulario)).length) {
+            aplicarErrosServidor(formulario, (erro.corpo && erro.corpo.errors) || {});
+            if (!obterErrosAtivos(formulario).length) {
                 window.mostrarToast(erro.message || "Não foi possível conectar à API.", "erro");
             }
         } finally {
@@ -380,18 +370,25 @@
 
     async function carregarRegistros(configuracao) {
         try {
-            const resposta = await fetch(API_BASE_URL + "/" + configuracao.rota);
-            if (!resposta.ok) {
-                return;
-            }
-
-            const registros = await resposta.json();
+            const registros = await window.BioClinApi.listar(configuracao.rota);
             const tabela = document.getElementById(configuracao.tabelaId);
             tabela.replaceChildren();
             registros.forEach(registro => inserirRegistroNaTabela(configuracao, registro, false));
         } catch (erro) {
-            // Mantem os registros demonstrativos quando a API ainda nao estiver em execucao.
+            exibirErroNaTabela(configuracao, erro.message);
+            window.mostrarToast(erro.message, "erro");
         }
+    }
+
+    function exibirErroNaTabela(configuracao, mensagem) {
+        const tabela = document.getElementById(configuracao.tabelaId);
+        const linha = document.createElement("tr");
+        const celula = document.createElement("td");
+        celula.colSpan = configuracao.colunas.length + 1;
+        celula.className = "table-feedback table-feedback-error";
+        celula.textContent = mensagem;
+        linha.appendChild(celula);
+        tabela.replaceChildren(linha);
     }
 
     function inserirRegistroNaTabela(configuracao, registro, noInicio) {

@@ -1,10 +1,8 @@
 USE BioClin;
 
--- usuários
-
-INSERT INTO usuarios (nome, email, telefone, senha)
-VALUES
-('Administrador', 'admin@BioClin.com', '(11)99999-9999', '123456');
+-- Dados estritamente ficticios para demonstracao local.
+-- Nao ha usuario ou senha padrao neste arquivo.
+-- Crie contas locais com credenciais proprias e nunca publique senhas.
 
 -- pacientes
 
@@ -13,14 +11,14 @@ VALUES
 ('Maria Oliveira', '123.456.789-00', '(11)99999-1111', 'maria@email.com', 'Rua das Flores, 100'),
 ('João Santos', '987.654.321-00', '(11)98888-2222', 'joao@email.com', 'Av. Paulista, 500');
 
--- médicos
+-- medicos
 
 INSERT INTO medicos (nome, especialidade, crm, telefone, email)
 VALUES
 ('Dr. Carlos Silva', 'Clínica Geral', 'CRM-SP12345', '(11)97777-3333', 'carlos@clinica.com'),
 ('Dra. Ana Costa', 'Pediatria', 'CRM-SP54321', '(11)96666-4444', 'ana@clinica.com');
 
--- serviços
+-- servicos
 
 INSERT INTO servicos (nome, especialidade, duracao, valor)
 VALUES

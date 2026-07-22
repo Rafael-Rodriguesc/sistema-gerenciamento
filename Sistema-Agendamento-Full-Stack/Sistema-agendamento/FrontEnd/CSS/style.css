@@ -640,6 +640,18 @@ button:disabled{
     font-weight: 600;
 }
 
+.table-feedback{
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.table-feedback-error{
+    color: var(--danger);
+    background: var(--danger-light);
+    font-weight: 700;
+}
+
 input.campo-invalido,
 select.campo-invalido,
 textarea.campo-invalido{

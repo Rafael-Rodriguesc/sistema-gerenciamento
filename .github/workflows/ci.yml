@@ -1,0 +1,68 @@
+name: Validacao BioClin
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Sistema-Agendamento-Full-Stack/Sistema-agendamento
+
+    steps:
+      - name: Obter codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compilar API
+        run: mvn --batch-mode --no-transfer-progress -DskipTests clean package
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validar JavaScript
+        run: |
+          for arquivo in FrontEnd/JavaScript/*.js; do
+            node --check "$arquivo"
+          done
+
+      - name: Validar referencias locais do frontend
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+
+          const pastaHtml = path.join(process.cwd(), 'FrontEnd', 'HTML');
+          const problemas = [];
+
+          for (const arquivo of fs.readdirSync(pastaHtml).filter(nome => nome.endsWith('.html'))) {
+            const caminho = path.join(pastaHtml, arquivo);
+            const conteudo = fs.readFileSync(caminho, 'utf8');
+            const referencias = [...conteudo.matchAll(/(?:src|href)="([^"]+)"/g)].map(resultado => resultado[1]);
+
+            for (const referencia of referencias) {
+              if (/^(https?:|#)/.test(referencia)) continue;
+              if (!fs.existsSync(path.resolve(path.dirname(caminho), referencia))) {
+                problemas.push(`${arquivo}: ${referencia}`);
+              }
+            }
+          }
+
+          if (problemas.length) {
+            console.error(problemas.join('\n'));
+            process.exit(1);
+          }
+          NODE

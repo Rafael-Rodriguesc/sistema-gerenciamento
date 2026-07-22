@@ -71,7 +71,7 @@
 
         </div>
 
-        <button class="btn-primary">
+        <button type="button" class="btn-primary" id="novoAgendamentoBtn">
 
             + Novo Agendamento
 
@@ -99,6 +99,8 @@
             <option value="">Todos os Status</option>
 
             <option value="Agendado">Agendado</option>
+
+            <option value="Confirmado">Confirmado</option>
 
             <option value="Concluído">Concluído</option>
 
@@ -138,7 +140,7 @@
 
             </thead>
 
-            <tbody>
+            <tbody id="agendamentosTableBody">
 
                 <tr>
 
@@ -339,6 +341,9 @@
 </main>
 
 <script src="../JavaScript/ui.js"></script>
+<script src="../JavaScript/config.js"></script>
+<script src="../JavaScript/api-client.js"></script>
+<script src="../JavaScript/agendamento-modal.js"></script>
 <script src="../JavaScript/agendamento.js"></script>
 
 </body>
