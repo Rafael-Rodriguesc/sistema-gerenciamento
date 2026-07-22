@@ -41,7 +41,8 @@
     }
 
     function tarefasDoDia() {
-        return state.dados.tarefas.filter((tarefa) => tarefa.dataLimite === U.hoje());
+        const hoje = U.hoje();
+        return state.dados.tarefas.filter((tarefa) => !tarefa.dataLimite || tarefa.dataLimite === hoje);
     }
 
     function modeloDashboard() {
@@ -84,6 +85,12 @@
         app.innerHTML = views[state.rota]();
         aplicarFiltrosAtuais();
         atualizarRelogioFoco();
+    }
+
+    function atualizarSaudacao() {
+        if (state.rota !== "meu-dia") return;
+        const titulo = document.querySelector(".page-header h1");
+        if (titulo) titulo.textContent = `${U.saudacao()}!`;
     }
 
     function campoCustomizado() {
@@ -429,6 +436,7 @@
         document.getElementById("import-json").addEventListener("click", () => document.getElementById("import-file").click());
         document.getElementById("import-file").addEventListener("change", (event) => { importarArquivo(event.target.files[0]); event.target.value = ""; });
         window.addEventListener("hashchange", renderizar);
+        window.setInterval(atualizarSaudacao, 60 * 1000);
         if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js").catch(() => { /* a aplicação segue funcional online */ });
     }
 
