@@ -1,37 +1,13 @@
-# Credenciais e configuracoes locais
+# Preferências e dados locais
 .env
 .env.*
-!.env.example
-*.pem
-*.key
-*.p12
-*.pfx
+*.local
 
-# Java e ferramentas de build
-*.class
-*.jar
-*.war
-*.ear
-**/target/
-**/build/
-**/bin/
-**/out/
-.gradle/
-
-# IDEs e editores
-.idea/
-*.iml
-.project
-.classpath
-.settings/
-.vscode/
-
-# Node e arquivos temporarios
-node_modules/
+# Cache e arquivos de hospedagem
 .vercel/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+node_modules/
+
+# Logs e temporários
 *.log
 *.tmp
 *.temp
@@ -39,17 +15,21 @@ yarn-error.log*
 *.swo
 *.orig
 
-# Dumps, backups e arquivos locais do MySQL
-*.sql.bak
-*.sql.gz
-*.dump
-*.backup
-*backup*.sql
-backups/
-mysql-data/
-
-# Sistema operacional e arquivos do Codex
+# Sistema operacional e editores
 .DS_Store
 Thumbs.db
 desktop.ini
+.idea/
+.vscode/
 .agents/
+
+# Artefatos locais da versao Java preservados apenas no computador
+**/target/
+**/out/
+*.class
+*.jar
+*.war
+
+# Backups locais
+*.bak
+*.backup

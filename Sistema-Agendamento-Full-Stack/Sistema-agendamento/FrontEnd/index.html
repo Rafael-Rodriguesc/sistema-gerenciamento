@@ -1,19 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="BioClin, sistema de gestão clínica para pacientes, médicos, serviços e agendamentos.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AgendaFlow: agenda simples e local para profissionais autônomos e pequenos negócios.">
+    <meta name="theme-color" content="#4858d8">
+    <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
-    <meta property="og:site_name" content="BioClin">
-    <meta property="og:title" content="BioClin | Sistema de Gestão Clínica">
-    <meta property="og:description" content="Sistema de gestão clínica para pacientes, médicos, serviços e agendamentos.">
-    <meta http-equiv="refresh" content="0; url=HTML/login.html">
-    <title>BioClin | Sistema de Gestão Clínica</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:site_name" content="AgendaFlow">
+    <meta property="og:title" content="AgendaFlow | Sua agenda, no seu ritmo">
+    <meta property="og:description" content="Gerencie clientes, profissionais, serviços e agendamentos diretamente no navegador.">
+    <title>AgendaFlow | Sua agenda, no seu ritmo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
-    <p>Redirecionando para o <a href="HTML/login.html">BioClin</a>...</p>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar">
+        <button class="icon-button menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="navegacao">
+            <span aria-hidden="true">☰</span>
+        </button>
+        <a class="brand" href="#dashboard" aria-label="AgendaFlow, início">
+            <span class="brand-mark" aria-hidden="true">✓</span>
+            <span>Agenda<span>Flow</span></span>
+        </a>
+        <div class="topbar-actions">
+            <button class="icon-button" id="theme-toggle" type="button" aria-label="Alternar modo escuro" title="Alternar modo escuro">◐</button>
+            <button class="button button-quiet desktop-only" id="export-json" type="button">Exportar backup</button>
+            <button class="button button-primary desktop-only" data-action="new" data-entity="agendamento" type="button">+ Agendamento</button>
+        </div>
+    </header>
+
+    <div class="app-shell">
+        <aside class="sidebar" id="navegacao" aria-label="Navegação principal">
+            <nav>
+                <a href="#dashboard" data-route="dashboard"><span aria-hidden="true">▦</span> Visão geral</a>
+                <a href="#clientes" data-route="clientes"><span aria-hidden="true">◉</span> Clientes</a>
+                <a href="#profissionais" data-route="profissionais"><span aria-hidden="true">◇</span> Profissionais</a>
+                <a href="#servicos" data-route="servicos"><span aria-hidden="true">✦</span> Serviços</a>
+                <a href="#agendamentos" data-route="agendamentos"><span aria-hidden="true">▤</span> Agendamentos</a>
+            </nav>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">Dados</p>
+                <button class="sidebar-button" id="import-json" type="button"><span aria-hidden="true">↥</span> Importar backup</button>
+                <button class="sidebar-button" id="demo-data" type="button"><span aria-hidden="true">✣</span> Adicionar demonstração</button>
+                <input id="import-file" type="file" accept="application/json,.json" hidden>
+            </div>
+
+            <a class="about-link" href="#sobre"><span aria-hidden="true">i</span> Sobre o AgendaFlow</a>
+        </aside>
+
+        <main id="conteudo" tabindex="-1">
+            <div id="app" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+        <div class="noscript">Ative o JavaScript para usar o AgendaFlow. Seus dados são mantidos somente neste navegador.</div>
+    </noscript>
+
+    <script src="scripts/db.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/pwa.js"></script>
 </body>
 </html>

@@ -1,175 +1,133 @@
-# 🏥 BioClin
+# ✦ AgendaFlow
 
-O **BioClin** é um sistema de gestão clínica para portfólio. Ele permite administrar pacientes, médicos, serviços e agendamentos por uma interface web responsiva integrada a uma API REST Java e ao MySQL.
+O **AgendaFlow** é uma aplicação estática de gerenciamento de agenda para profissionais autônomos e pequenos negócios. Ele organiza clientes, profissionais, serviços e compromissos diretamente no navegador, sem cadastro, API, servidor ou banco de dados externo.
 
-## ✨ Funcionalidades
+> Seus dados permanecem no dispositivo em que você está usando o AgendaFlow.
 
-- Cadastro, edição, listagem e exclusão de pacientes, médicos, serviços e agendamentos.
-- Modais responsivos, validação visual e mensagens de sucesso ou erro.
-- Validação de CPF, CRM, e-mail, telefone, datas e conflito de horário médico.
-- Atualização automática das tabelas, sem recarregar a página.
-- API REST com JSON, validações de entrada, PreparedStatement e MySQL.
+## O que você encontra aqui
 
-## 🛠️ Tecnologias
+- Cadastro, edição, busca e exclusão de clientes, profissionais e serviços.
+- Agendamentos com status **Agendado**, **Confirmado**, **Concluído** e **Cancelado**.
+- Bloqueio de datas passadas e de conflito de horário para o mesmo profissional.
+- Dashboard com o resumo do dia e próximos compromissos.
+- Modais responsivos, confirmação antes de exclusões e mensagens claras de sucesso ou erro.
+- Persistência real no navegador com **IndexedDB**.
+- Exportação de todos os dados em JSON, importação validada de backup e exportação dos agendamentos em CSV.
+- PWA com cache dos arquivos principais para uso offline após a primeira visita.
+- Modo claro/escuro e navegação adaptada para celular, tablet e desktop.
 
-- Frontend: HTML5, CSS3 e JavaScript puro.
-- API: Java 17, HttpServer do JDK e JDBC.
-- Banco: MySQL com MySQL Connector/J.
-- Build: Maven e Maven Shade Plugin.
-- Opcional: Docker e GitHub Actions.
+## Tecnologias
 
-> A arquitetura atual usa Java/JDBC, e não Spring Boot. Ela foi preservada intencionalmente.
+- HTML5
+- CSS3 responsivo, sem dependências externas
+- JavaScript puro (ES6+)
+- IndexedDB para persistência local
+- Service Worker e Web App Manifest para PWA
+- Vercel para hospedagem estática
 
-## Pré-requisitos
+Não há Java, MySQL, Docker, API REST, variáveis de ambiente nem credenciais neste projeto.
 
-- Git, JDK 17+, Maven 3.9+, MySQL 8+ e Node.js 20+.
-- VS Code com Live Server (ou outro servidor estático).
-- Docker Desktop, somente para executar a API em contêiner.
+## Como os dados funcionam
 
-## 🚀 Execução local
+O AgendaFlow usa o **IndexedDB**, um banco de dados do próprio navegador. Isso significa que os registros continuam disponíveis depois de fechar ou atualizar a página, desde que você use o mesmo navegador e não limpe os dados do site.
 
-### 1. Clone o repositório
+Como os dados são locais, eles não são compartilhados automaticamente entre computadores, navegadores ou perfis do sistema. Use o backup JSON regularmente.
 
-Substitua os valores entre sinais de menor e maior pelos dados reais do seu repositório:
+## Executar localmente
 
-~~~bash
-git clone <URL_DO_SEU_REPOSITORIO>
-cd <PASTA_DO_REPOSITORIO>/Sistema-Agendamento-Full-Stack/Sistema-agendamento
-~~~
+### Opção 1 — Live Server no VS Code
 
-### 2. Crie ou atualize o banco
+1. Abra a pasta do projeto no VS Code.
+2. Abra a pasta `Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd`.
+3. Clique com o botão direito em `index.html` e escolha **Open with Live Server**.
 
-No MySQL Workbench, abra e execute [banco.sql](Sistema-Agendamento-Full-Stack/Sistema-agendamento/database/banco.sql). Ele cria apenas tabelas e colunas ausentes; não executa DROP TABLE, TRUNCATE nem remove dados existentes.
+O AgendaFlow abre normalmente em uma URL como `http://localhost:5500`.
 
-Pelo PowerShell:
+### Opção 2 — Qualquer servidor estático
 
-~~~powershell
-Get-Content -Raw database\banco.sql | mysql -u SEU_USUARIO -p
-~~~
+Publique a pasta `FrontEnd` em qualquer servidor de arquivos estáticos. Não é necessário configurar backend, banco ou variáveis de ambiente.
 
-No macOS ou Linux:
+## Backup e exportação
 
-~~~bash
-mysql -u SEU_USUARIO -p < database/banco.sql
-~~~
+### Exportar todos os dados
 
-[inserts.sql](Sistema-Agendamento-Full-Stack/Sistema-agendamento/database/inserts.sql) contém somente dados fictícios e é opcional.
+Clique em **Exportar backup** no topo do aplicativo. Um arquivo JSON será baixado com clientes, profissionais, serviços e agendamentos.
 
-### 3. Configure o acesso ao MySQL com segurança
+### Importar um backup
 
-Copie o modelo de ambiente, sem editar ou versionar o arquivo de exemplo:
+1. No menu lateral, clique em **Importar backup**.
+2. Escolha um arquivo JSON exportado pelo AgendaFlow.
+3. Leia a confirmação: a importação substitui os dados locais atuais.
 
-~~~powershell
-Copy-Item .env.example .env
-~~~
+O arquivo é validado antes da importação, incluindo as relações entre agendamentos, clientes, profissionais e serviços.
 
-~~~bash
-cp .env.example .env
-~~~
+### Exportar agendamentos em CSV
 
-O arquivo .env é ignorado pelo Git. No Windows, a forma recomendada de iniciar a API pede a senha no terminal e não a salva em arquivo:
+Na tela **Agendamentos**, clique em **Exportar CSV**. O arquivo pode ser aberto no Excel, LibreOffice Calc ou Google Sheets.
 
-~~~powershell
-.\BackEnd\iniciar-api.ps1 -DbUrl "jdbc:mysql://localhost:3306/BioClin" -DbUser "SEU_USUARIO"
-~~~
+## Dados de demonstração
 
-Se a política do PowerShell bloquear o script:
+O AgendaFlow começa vazio. Se quiser explorar a interface, use **Adicionar demonstração** no menu lateral. Os registros criados são identificados como demonstração e só são adicionados após confirmação.
 
-~~~powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\BackEnd\iniciar-api.ps1 -DbUrl "jdbc:mysql://localhost:3306/BioClin" -DbUser "SEU_USUARIO"
-~~~
+## Publicar no Vercel
 
-A alteração acima vale apenas para a janela atual. A API reconhece:
+O projeto é totalmente estático e está pronto para o Vercel.
 
-| Variável | Uso |
-| --- | --- |
-| BIOCLIN_DB_URL | URL JDBC do MySQL |
-| BIOCLIN_DB_USER | Usuário do banco |
-| BIOCLIN_DB_PASSWORD | Senha do banco |
-| BIOCLIN_API_PORT | Porta da API; padrão 8080 |
-| BIOCLIN_CORS_ORIGINS | Origens permitidas, separadas por vírgula |
+1. Importe o repositório no painel do Vercel.
+2. Selecione o diretório raiz:
 
-### 4. Inicie a API
+   ```text
+   Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd
+   ```
 
-O script anterior compila com Maven e inicia a API. Para uma execução manual, defina as variáveis anteriores de forma segura no seu terminal ou gerenciador de segredos e execute:
+3. Escolha o preset **Other**.
+4. Não defina comando de build, diretório de saída nem variável de ambiente.
+5. Faça o deploy.
 
-~~~powershell
-mvn clean package
-java --add-modules jdk.httpserver -jar target\bioclin-api.jar
-~~~
+Não é necessário criar `vercel.json`: o Vercel serve diretamente `index.html`, `404.html`, CSS, JavaScript e os arquivos PWA da pasta `FrontEnd`.
 
-A API responde em http://localhost:8080.
+## Estrutura de pastas
 
-### 5. Abra o frontend na porta 5500
+```text
+Sistema-Agendamento-Full-Stack/
+└── Sistema-agendamento/
+    └── FrontEnd/
+        ├── index.html             # Aplicação principal
+        ├── 404.html               # Página estática para rotas inexistentes
+        ├── manifest.webmanifest   # Metadados da PWA
+        ├── sw.js                  # Cache offline
+        ├── favicon.svg
+        ├── robots.txt
+        ├── scripts/
+        │   ├── db.js              # Camada reutilizável do IndexedDB
+        │   ├── app.js             # Interface, validações e fluxos
+        │   └── pwa.js             # Registro do service worker
+        └── styles/
+            └── app.css            # Identidade visual responsiva
+```
 
-No VS Code, use `FrontEnd` como pasta raiz do servidor estático e abra `FrontEnd/index.html` usando **Open with Live Server**. A página de entrada redireciona para a tela existente em `HTML/login.html`, preservando os caminhos locais atuais. Configure o Live Server na porta 5500:
+## Checklist de qualidade
 
-~~~json
-{
-  "liveServer.settings.port": 5500
-}
-~~~
+- [x] Não depende de localhost, API ou banco externo.
+- [x] Não envia dados a serviços externos.
+- [x] Valida campos obrigatórios, e-mail, telefone, data e conflitos de horário.
+- [x] Mantém dados no IndexedDB após atualizar a página.
+- [x] Permite backup JSON e exportação CSV.
+- [x] Possui interface responsiva, modo escuro e foco visível para navegação por teclado.
+- [x] Pode ser hospedado somente no Vercel.
 
-Quando `FrontEnd` for a raiz do servidor, o endereço será normalmente http://localhost:5500/index.html ou http://127.0.0.1:5500/index.html. Se o Live Server usar a raiz `Sistema-agendamento`, abra http://localhost:5500/FrontEnd/index.html. Abrir diretamente `HTML/login.html` também continua funcionando em ambos os casos.
+## Limitações importantes
 
-## Como testar a API
+- Limpar os dados do navegador pode apagar os registros locais.
+- O modo offline funciona depois que a aplicação é aberta ao menos uma vez com internet.
+- Não há autenticação, colaboração em equipe ou sincronização entre dispositivos nesta versão.
 
-Com o MySQL e a API ativos, execute em outro PowerShell:
+## Screenshots
 
-~~~powershell
-Invoke-RestMethod http://localhost:8080/api/pacientes
-Invoke-RestMethod http://localhost:8080/api/medicos
-Invoke-RestMethod http://localhost:8080/api/servicos
-Invoke-RestMethod http://localhost:8080/api/agendamentos
-~~~
+As capturas de tela podem ser adicionadas a este README quando o projeto estiver publicado. Prefira imagens da própria interface e não inclua dados pessoais reais.
 
-Cada comando deve devolver uma lista JSON, que pode estar vazia. Depois, crie um cadastro pelo frontend e confirme que a tabela é atualizada sem recarregar a página.
+## Licença e uso
 
-## Endpoints REST
+Projeto destinado a estudo e portfólio. Você pode usar esta base como referência, mantendo os avisos sobre persistência local e sem usar dados pessoais reais em demonstrações.
 
-| Recurso | Endpoints |
-| --- | --- |
-| Pacientes | GET, POST /api/pacientes · PUT, DELETE /api/pacientes/{id} |
-| Médicos | GET, POST /api/medicos · PUT, DELETE /api/medicos/{id} |
-| Serviços | GET, POST /api/servicos · PUT, DELETE /api/servicos/{id} |
-| Agendamentos | GET, POST /api/agendamentos · PUT, DELETE /api/agendamentos/{id} |
-
-Criações usam JSON com Content-Type: application/json. A API retorna 201 Created para cadastros e 400 Bad Request para erros de validação, incluindo mensagens claras para duplicidade e conflito de horário.
-
-## CORS e URL da API
-
-Por padrão, a API aceita somente:
-
-- http://localhost:5500
-- http://127.0.0.1:5500
-
-Para outra origem, defina BIOCLIN_CORS_ORIGINS com cada origem autorizada. Não use * em produção.
-
-A URL do frontend é centralizada em [config.js](Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd/JavaScript/config.js), com uma única configuração pública em [runtime-config.js](Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd/JavaScript/runtime-config.js). O padrão local continua sendo http://localhost:8080/api. Quando existir uma API pública, informe sua URL somente em `apiUrl` no arquivo de runtime ou em `window.BIOCLIN_API_URL` antes dos scripts da aplicação.
-
-## 🐳 Docker
-
-Há um Dockerfile para a API. No diretório Sistema-agendamento, crie seu .env local e execute:
-
-~~~bash
-docker build -t bioclin-api .
-docker run --rm --env-file .env -p 8080:8080 bioclin-api
-~~~
-
-Quando o MySQL estiver na máquina Windows ou macOS, a URL JDBC no contêiner normalmente usa host.docker.internal no lugar de localhost. Em Linux, ajuste a rede conforme o ambiente. O banco não é incluído na imagem.
-
-## Publicar o frontend no Vercel
-
-1. Importe o repositório no Vercel e selecione `Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd` como **Root Directory**.
-2. Use o preset **Other**. Não há comando de build nem diretório de saída gerado: o Vercel serve os arquivos estáticos dessa pasta.
-3. O `index.html` e o `404.html` na raiz do frontend são suficientes para a entrada e a página não encontrada; por isso não é necessário criar `vercel.json`.
-4. Quando existir uma API pública, atualize somente `JavaScript/runtime-config.js` com sua URL `/api` e faça um novo deploy. Nunca inclua credenciais no frontend ou no Vercel.
-5. Adicione ao backend a origem HTTPS exata fornecida pelo Vercel em `BIOCLIN_CORS_ORIGINS`.
-
-O `robots.txt` permite a indexação básica. Gere o sitemap definitivo apenas depois que houver um domínio canônico, usando [sitemap.xml.example](Sistema-Agendamento-Full-Stack/Sistema-agendamento/FrontEnd/sitemap.xml.example) como modelo.
-## Uso em portfólio
-
-> **Nota de segurança:** as telas de login e perfil funcionam somente em modo demonstração. Não existe endpoint de autenticação, sessão de usuário ou persistência de perfil; elas não devem ser usadas como controle de acesso.
-
-Projeto destinado a estudo e portfólio. Para uso real, implemente autenticação, autorização, auditoria, HTTPS, backups monitorados e uma estratégia de migrações adequada ao ambiente.
+Sugestão de novo nome para o repositório remoto: **`agendaflow`**.

@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BioClin">
-  <rect width="64" height="64" rx="16" fill="#177a65"/>
-  <path d="M27 15h10v12h12v10H37v12H27V37H15V27h12z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="flow" x1="6" y1="4" x2="57" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4858D8"/>
+      <stop offset="1" stop-color="#8067E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#flow)"/>
+  <path d="M18 21h28M23 16v10m18-10v10M20 25h24v22H20z" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="m26 36 4 4 9-10" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
 </svg>
