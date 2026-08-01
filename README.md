@@ -15,6 +15,13 @@ O **AgendaFlow** é um organizador pessoal de rotina e produtividade. Ele reúne
 - **Seus dados**: backup completo em JSON, importação validada e exportação CSV de tarefas e compromissos.
 - **Experiência**: modo claro/escuro, interface responsiva, modais acessíveis, confirmação antes de exclusões, toasts e PWA para uso offline após a primeira visita.
 
+---
+
+## 🚀 Demonstração
+
+🔗 **Acesse o AgendaFlow:**  
+https://sistema-gerenciamento-mu.vercel.app/
+
 ## 🛠️ Tecnologias
 
 - HTML5
