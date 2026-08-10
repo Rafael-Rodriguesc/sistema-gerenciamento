@@ -29,7 +29,6 @@ https://sistema-gerenciamento-mu.vercel.app/
 - JavaScript puro (ES6+)
 - IndexedDB
 - Web App Manifest e Service Worker
-- GitHub Actions para validação de sintaxe
 - Vercel para hospedagem estática
 
 ## Como os dados são armazenados
